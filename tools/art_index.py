@@ -224,7 +224,7 @@ def search_missing_hardware(platforms, images, free_license, config):
     def contains(text,token): return bool(token) and (' '+token+' ') in (' '+text+' ')
     def names(p):
         name=p['name']
-        a=aliases.get(name,[name])
+        a=list(dict.fromkeys([name,*aliases.get(name,[])]))
         if not p.get('parent'):
             a=a+[re.sub(r'\s+originale?$', '',name,flags=re.I)]
         model=p.get('model','')
@@ -257,7 +257,8 @@ def search_missing_hardware(platforms, images, free_license, config):
         if not hits: return None
         brand=norm(p.get('brand','').split(' / ')[0])
         is_acc=p.get('category')=='accessoire'
-        if is_acc and not accessory.search(alltext): return None
+        # Exact accessory names may be sufficient even when the file has no generic category keyword.
+        if is_acc and not accessory.search(alltext) and not any(len(n)>=10 and len(n.split())>=2 for n in hits): return None
         if not is_acc and not (hardware.search(alltext) or contains(alltext,brand) and len(max(hits,key=len))>=5): return None
         if not is_acc and accessory.search(t) and not re.search(r'\b(console|computer|handheld|set|system)\b',t): return None
         if p['name']=='MSX' and re.search(r'\bmsx\s*2\b',alltext): return None
@@ -277,33 +278,46 @@ def search_missing_hardware(platforms, images, free_license, config):
         if re.search(r'\b(back|rear|bottom|side|detail|closeup|comparison|collection|museum)\b',t): score-=5
         return (score,file)
     selected=[p for p in platforms if p.get('category')!='logiciel' and json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images]
-    selected.sort(key=lambda p:(p.get('category')=='accessoire',bool(p.get('parent')),p['name']))
+    selected.sort(key=lambda p:(p.get('category')!='accessoire',bool(p.get('parent')),p['name']))
     results=[]
     stats={'commons_search_targets':len(selected),'commons_search_requests':0,'commons_search_cache_hits':0,'commons_search_candidates':0}
     for p in selected:
         key=p['name']
         previous=cached.get(key,{})
-        if previous.get('files') or now-previous.get('at',0)<7*86400:
+        is_acc=p.get('category')=='accessoire'
+        if (not is_acc or previous.get('schema')==3) and (previous.get('files') or now-previous.get('at',0)<7*86400):
             stats['commons_search_cache_hits']+=1
             found=previous.get('files',[])
         else:
             a=names(p)
             if not a: continue
-            # Search the longest precise alias, preferring the original name when comparable.
-            query=max(a,key=len)
             brand=p.get('brand','').split(' / ')[0]
-            if brand and not contains(query,norm(brand)): query=brand+' '+query
-            if p.get('category')=='accessoire': query+=' video game accessory'
-            else: query+=' console'
-            params={'action':'query','format':'json','formatversion':'2','generator':'search','gsrsearch':query,'gsrnamespace':'6','gsrlimit':'18','prop':'imageinfo','iiprop':'size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|ImageDescription|Categories','maxlag':'5'}
+            candidates=sorted(a,key=len,reverse=True)
+            queries=[]
+            if is_acc:
+                # Model names and documented English aliases, without generic terms that hide relevant files.
+                for alias in candidates:
+                    q=alias if not brand or contains(alias,norm(brand)) else brand+' '+alias
+                    if q not in queries: queries.append(q)
+                    if len(queries)>=2: break
+                if len(queries)<2 and candidates[0] not in queries: queries.append(candidates[0])
+            else:
+                q=candidates[0]
+                if brand and not contains(q,norm(brand)): q=brand+' '+q
+                queries=[q+' console']
+            found=[]
+            ranked=[]
             try:
-                payload=request_json('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params),4*1024*1024)
-                if 'error' in payload: raise ValueError(str(payload['error']))
-                ranked=[r for row in payload.get('query',{}).get('pages',[]) if (r:=rank(row,p))]
-                found=[file for score,file in sorted(ranked,reverse=True)[:3]]
-                cached[key]={'at':now,'files':found}
-                stats['commons_search_requests']+=1
-                time.sleep(1.2)
+                for query in queries:
+                    params={'action':'query','format':'json','formatversion':'2','generator':'search','gsrsearch':query,'gsrnamespace':'6','gsrlimit':'30' if is_acc else '18','prop':'imageinfo','iiprop':'size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|ImageDescription|Categories','maxlag':'5'}
+                    payload=request_json('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params),4*1024*1024)
+                    if 'error' in payload: raise ValueError(str(payload['error']))
+                    ranked.extend(r for row in payload.get('query',{}).get('pages',[]) if (r:=rank(row,p)))
+                    stats['commons_search_requests']+=1
+                    time.sleep(1.2)
+                    if ranked: break
+                found=list(dict.fromkeys(file for score,file in sorted(ranked,reverse=True)))[:4]
+                cached[key]={'at':now,'files':found,'schema':3}
             except Exception as e:
                 print('Commons search:',key,str(e))
                 if getattr(e,'code',None) in (429,503) or 'maxlag' in str(e).lower(): break

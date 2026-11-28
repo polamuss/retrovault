@@ -275,6 +275,10 @@ def fetch_public_hardware(out, platforms, images):
         process_files()
     stats['hardware_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in platforms if p.get('category')!='logiciel')
     stats['hardware_without_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images for p in platforms if p.get('category')!='logiciel')
+    accessories=[p for p in platforms if p.get('category')=='accessoire']
+    stats['accessories_total']=len(accessories)
+    stats['accessories_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in accessories)
+    stats['accessories_without_photo']=stats['accessories_total']-stats['accessories_with_photo']
     return stats
 
 def write_image_credits(out,images):

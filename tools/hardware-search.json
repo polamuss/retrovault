@@ -169,6 +169,223 @@
     "Manette Mega Drive 6 boutons": [
       "Mega Drive 6 button controller",
       "Genesis 6 button controller"
+    ],
+    "Nintendo 64 Expansion Pak": [
+      "N64 Expansion Pak",
+      "Nintendo 64 Memory Expansion Pak"
+    ],
+    "Nintendo 64 Controller Pak": [
+      "N64 Controller Pak"
+    ],
+    "Nintendo 64 Rumble Pak": [
+      "N64 Rumble Pak"
+    ],
+    "Nintendo 64 Transfer Pak": [
+      "N64 Transfer Pak",
+      "Nintendo 64 GB Transfer Pak"
+    ],
+    "Nintendo 64 Jumper Pak": [
+      "N64 Jumper Pak"
+    ],
+    "Wii Remote": [
+      "Wiimote",
+      "Wii Remote"
+    ],
+    "Wii Nunchuk": [
+      "Wii Nunchuk",
+      "Wii Nunchuck"
+    ],
+    "Wii MotionPlus": [
+      "Wii Motion Plus",
+      "Wii MotionPlus"
+    ],
+    "Wii Remote Plus": [
+      "Wiimote Plus",
+      "Wii Remote Plus"
+    ],
+    "Wii U GamePad": [
+      "Wii U GamePad",
+      "WiiU GamePad"
+    ],
+    "Nintendo Switch Joy-Con": [
+      "Switch Joy-Con",
+      "Nintendo Joy-Con"
+    ],
+    "Dock Nintendo Switch": [
+      "Nintendo Switch Dock",
+      "Switch Dock"
+    ],
+    "Nintendo Switch Pro Controller": [
+      "Switch Pro Controller"
+    ],
+    "Nintendo Switch AC Adapter": [
+      "Switch AC Adapter"
+    ],
+    "Nintendo Switch Joy-Con Wheel": [
+      "Switch Joy-Con Wheel"
+    ],
+    "Nintendo Switch Leg Strap": [
+      "Ring Fit Leg Strap"
+    ],
+    "PlayStation DualShock": [
+      "PSX DualShock",
+      "PS1 DualShock",
+      "PlayStation DualShock"
+    ],
+    "PlayStation DualShock 2": [
+      "PS2 DualShock2",
+      "PlayStation 2 DualShock 2"
+    ],
+    "PlayStation DualShock 3": [
+      "PS3 DualShock3",
+      "PlayStation 3 DualShock 3"
+    ],
+    "PlayStation DualShock 4": [
+      "PS4 DualShock 4",
+      "DualShock 4"
+    ],
+    "PlayStation DualSense": [
+      "PS5 DualSense",
+      "DualSense Controller"
+    ],
+    "PlayStation Sixaxis": [
+      "PS3 Sixaxis",
+      "Sixaxis Controller"
+    ],
+    "Manette PlayStation originale": [
+      "PS1 Digital Controller",
+      "PlayStation Digital Controller",
+      "PSX Digital Controller"
+    ],
+    "PlayStation EyeToy": [
+      "PS2 EyeToy",
+      "EyeToy Camera"
+    ],
+    "PlayStation Eye": [
+      "PS3 PlayStation Eye",
+      "PlayStation Eye Camera"
+    ],
+    "PlayStation Camera PS4": [
+      "PS4 Camera",
+      "PlayStation 4 Camera"
+    ],
+    "PlayStation 2 Network Adapter": [
+      "PS2 Network Adapter"
+    ],
+    "PlayStation 2 HDD": [
+      "PS2 Hard Disk Drive",
+      "PlayStation 2 Hard Drive"
+    ],
+    "PlayStation 2 DVD Remote": [
+      "PS2 DVD Remote"
+    ],
+    "PlayStation 3 Blu-ray Remote": [
+      "PS3 Blu-ray Remote"
+    ],
+    "Dreamcast VMU": [
+      "Sega Dreamcast VMU",
+      "Dreamcast Visual Memory Unit"
+    ],
+    "Dreamcast Rumble Pack": [
+      "Dreamcast Jump Pack",
+      "Dreamcast Vibration Pack",
+      "Dreamcast Rumble Pack"
+    ],
+    "Sega Saturn 3D Control Pad": [
+      "Sega Saturn 3D Controller",
+      "Saturn 3D Control Pad"
+    ],
+    "Sega Saturn Control Pad": [
+      "Sega Saturn Controller"
+    ],
+    "Sega Saturn Multi Controller Adapter": [
+      "Saturn Multitap",
+      "Saturn Multi Controller Adapter"
+    ],
+    "Sega Mega Drive Arcade Power Stick": [
+      "Genesis Arcade Power Stick",
+      "Mega Drive Arcade Power Stick"
+    ],
+    "Power Base Converter": [
+      "Genesis Power Base Converter",
+      "Mega Drive Power Base Converter"
+    ],
+    "Sega Mega Mouse": [
+      "Genesis Mega Mouse",
+      "Mega Drive Mega Mouse"
+    ],
+    "Kinect Xbox 360": [
+      "Xbox 360 Kinect"
+    ],
+    "Kinect Xbox One": [
+      "Xbox One Kinect"
+    ],
+    "Xbox Duke": [
+      "Xbox Duke Controller",
+      "Original Xbox Duke Controller"
+    ],
+    "Xbox Controller S": [
+      "Xbox Controller S",
+      "Xbox S Controller"
+    ],
+    "Manette Virtual Boy": [
+      "Virtual Boy Controller"
+    ],
+    "Manette Vectrex": [
+      "Vectrex Controller"
+    ],
+    "Manette Amiga CD32": [
+      "Amiga CD32 Controller",
+      "Amiga CD32 Gamepad"
+    ],
+    "Microphone GameCube": [
+      "GameCube Microphone"
+    ],
+    "Câble GameCube - Game Boy Advance": [
+      "GameCube GBA Link Cable",
+      "GameCube Game Boy Advance Link Cable"
+    ],
+    "Game Boy Game Link Cable": [
+      "Game Boy Link Cable"
+    ],
+    "Game Boy Advance Game Link Cable": [
+      "GBA Link Cable",
+      "Game Boy Advance Link Cable"
+    ],
+    "Game Boy Advance Wireless Adapter": [
+      "GBA Wireless Adapter"
+    ],
+    "Nintendo DS Browser Memory Expansion Pak": [
+      "Nintendo DS Memory Expansion Pak",
+      "DS Browser Memory Expansion Pak"
+    ],
+    "Circle Pad Pro (3DS)": [
+      "3DS Circle Pad Pro"
+    ],
+    "Nintendo 3DS NFC Reader/Writer": [
+      "Nintendo 3DS NFC Reader Writer"
+    ],
+    "Dance Dance Revolution tapis PS2": [
+      "PS2 Dance Dance Revolution Dance Pad"
+    ],
+    "Guitar Hero guitare PS2": [
+      "PS2 Guitar Hero Guitar Controller"
+    ],
+    "Commodore 1530 Datasette": [
+      "Commodore 1530 Datasette",
+      "Commodore C2N Datasette"
+    ],
+    "Commodore 1541": [
+      "Commodore 1541 Disk Drive",
+      "Commodore 1541 Floppy Drive"
+    ],
+    "Atari CX22 Trak-Ball": [
+      "Atari CX22 Trackball",
+      "Atari CX22 Trak Ball"
+    ],
+    "Atari CX53 Trak-Ball": [
+      "Atari CX53 Trackball",
+      "Atari CX53 Trak Ball"
     ]
   },
   "files": {
@@ -279,6 +496,7 @@
       "GameCube-Controller-FL.jpg"
     ],
     "Manette Dreamcast": [
+      "Sega-Dreamcast-Controller-FR.jpg",
       "Dreamcast-Controller.jpg"
     ],
     "Manette Xbox 360": [
@@ -486,6 +704,63 @@
     ],
     "Atari Jaguar CD": [
       "Atari-Jaguar-CD-wPro-Controller.jpg"
+    ],
+    "Nintendo 64 Expansion Pak": [
+      "Nintendo-64-Memory-Expansion-Pak.jpg"
+    ],
+    "Nintendo 64 Controller Pak": [
+      "Nintendo-64-Controller-Pak.jpg"
+    ],
+    "Nintendo 64 Rumble Pak": [
+      "Nintendo-64-Rumble-Pak.jpg"
+    ],
+    "Nintendo 64 Transfer Pak": [
+      "Nintendo-64-GB-Transfer-Pak.jpg"
+    ],
+    "Wii Nunchuk": [
+      "Nintendo Wii Nunchuk controller (black).jpg",
+      "Wii nunchuk controller.jpg"
+    ],
+    "Wii Classic Controller": [
+      "Wii-classic-controller.jpg"
+    ],
+    "PlayStation DualShock": [
+      "PSX-DualShock-Controller.jpg",
+      "PlayStation-DualShock.jpg"
+    ],
+    "PlayStation DualShock 2": [
+      "PS2-DualShock2.jpg"
+    ],
+    "PlayStation DualShock 3": [
+      "PS3-DualShock3.jpg"
+    ],
+    "PlayStation DualShock 4": [
+      "DualShock 4.jpg"
+    ],
+    "Sega Saturn 3D Control Pad": [
+      "Sega-Saturn-3D-Controller.jpg"
+    ],
+    "Dreamcast VMU": [
+      "Sega-Dreamcast-VMU.jpg"
+    ],
+    "Xbox Controller S": [
+      "Xbox-Controller-S-FR.jpg",
+      "Xbox-s-controller.jpg"
+    ],
+    "Carte mémoire PlayStation": [
+      "PSX-Memory-Card.jpg"
+    ],
+    "Carte mémoire PlayStation 2": [
+      "PS2-8MB-Mem-Card.jpg"
+    ],
+    "Game Boy Camera": [
+      "Game-Boy-Camera.jpg"
+    ],
+    "PocketStation": [
+      "Sony-PocketStation.jpg"
+    ],
+    "Carte mémoire GameCube": [
+      "Nintendo GameCube memory card.png"
     ]
   }
 }
