@@ -39,9 +39,11 @@ def download(path):
 def extract_array(html,marker):
     start=html.index(marker)+len(marker)
     return json.JSONDecoder().raw_decode(html[start:])[0]
+def is_mobile_system(n): return isinstance(n,str) and bool(re.fullmatch(r'^(?:Mobile\s*-\s*(?:J2ME|Palm OS|Symbian|Android|iOS|iPhone|Windows Phone|Windows Mobile|BlackBerry)|Android|iOS|iPhone|J2ME|Palm OS|Symbian|Windows Phone|Windows Mobile|BlackBerry)(?:\s*\(.*\))?$',n,re.I))
 def is_rom_hack(n):
     # Do not exclude legitimate titles like Hack// or Hack 'n' Slash.
     if not isinstance(n,str): return False
+    if re.search(r'[\[(](?!\s*req\b)[^\])]*(?<![\w\x27])(?:hack(?:ed)?|randomi[sz]er)\b[^\])]*[\])]|^Geometry Dash Advance(?:\s*\(|\s*\[|$)',n,re.I): return True
     return bool(re.search(r'\brom[\s_-]*hack(?:s|ed)?\b|\[(?:h|cr|m|p)\d*(?:\s+[^\]]*)?\]|\((?:hack(?:ed)?|rom hack|pirate|fan translation|translation patch|trainer)(?:\b[^)]*)?\)',n,re.I) or re.search(r'\bbanjo[\s-]*kazooie\s+ft\.?\s+minecraft\b',n,re.I))
 
 def catalog_title(s):
@@ -82,7 +84,7 @@ def merge_launchbox(path,merged,platforms):
             if tag=='Game':
                 child={c.tag.rsplit('}',1)[-1]:(c.text or '').strip() for c in el}
                 title=child.get('Name') or child.get('Title'); sys=platformmap.get(norm(child.get('Platform','')))
-                if valid(title) and sys:
+                if valid(title) and sys and not is_mobile_system(sys) and not is_rom_hack(title):
                     key=(sys,base_title(title))
                     if key in seen: result['duplicate_rows']+=1
                     else:
@@ -368,14 +370,28 @@ def main():
                 if error: failed.append({'path':path,'error':error});continue
                 succeeded+=1; merged[Path(path).stem].update(names);count+=len(names)
         if not succeeded: raise RuntimeError('Aucun catalogue distant accessible. Déploiement interrompu.')
+    removed_mobile=sum(len(names) for sys,names in merged.items() if is_mobile_system(sys))
+    for sys in list(merged):
+        if is_mobile_system(sys): del merged[sys]
+    platforms=[p for p in platforms if not is_mobile_system(p.get('system',''))]
     removed_hacks=0
+    excluded_examples=[]
     for sys,names in merged.items():
         excluded={n for n in names if is_rom_hack(n)}
         names.difference_update(excluded)
+        excluded_examples.extend([sys,n] for n in sorted(excluded) if re.search(r'[\[(](?!\s*req\b)[^\])]*(?<![\w\x27])(?:hack(?:ed)?|randomi[sz]er)\b[^\])]*[\])]|^Geometry Dash Advance(?:\s*\(|\s*\[|$)',n,re.I))
         removed_hacks+=len(excluded)
     lb=merge_launchbox(args.launchbox,merged,platforms) if args.launchbox else None
     lbart,lb_groups,lb_stats=apply_index(out,merged,platforms,base_title,norm,write_json,is_rom_hack) if args.fetch else ({},{},{})
     count+=lb_stats.get('launchbox_added_titles',0)
+    # Final enforcement after all title-producing sources, before catalogue publication.
+    for sys in list(merged):
+        if is_mobile_system(sys):
+            removed_mobile+=len(merged.pop(sys))
+            continue
+        excluded={n for n in merged[sys] if is_rom_hack(n)}
+        merged[sys].difference_update(excluded)
+        removed_hacks+=len(excluded)
     index={}
     for sys,names in sorted(merged.items()):
         if not names: continue
@@ -409,6 +425,9 @@ def main():
     ovdb,ov_stats=index_openvgdb(out,merged,base_title,write_json,alias_maps) if args.fetch else ({},{})
     media_report.update(ov_stats)
     media_report['rom_hacks_removed']=removed_hacks+lb_stats.get('launchbox_hacks_removed_from_catalog',0)
+    media_report['mobile_editions_removed']=removed_mobile
+    media_report['explicit_hack_tag_removals']=len(excluded_examples)
+    write_json(out/'data/catalog-cleanup.json',{'explicit_hack_tag_removals':excluded_examples,'mobile_editions_removed':removed_mobile})
     covered=0
     gametdb_only=0
     ovdb_only=0
