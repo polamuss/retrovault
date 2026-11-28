@@ -37,6 +37,7 @@ def names(p,config):
 def score(title,p,config,owners):
     t=normalize(title)
     if BANNED.search(t): return 0
+    if p.get('category')!='accessoire' and re.search(r'\b(?:controller|adapter|memory card|joystick|cable|camera|charger|power supply|gamepad|remote|motherboard|board)\b',t) and not re.search(r'\b(?:console|computer|handheld|system|set)\b',t): return 0
     a=names(p,config)
     hits=[v for v in a if exact(t,v)]
     if not hits: return 0
@@ -119,7 +120,7 @@ def openverse(platforms,config,owners):
         if time.time()-old.get('at',0)<14*86400:
             results[name]=old.get('rows',[])
             continue
-        if requests>=60: break
+        if requests>=60: continue
         aliases=names(p,config)
         if not aliases: continue
         # Search the shortest sufficiently distinctive documented name to avoid overlong queries.
@@ -147,10 +148,10 @@ def openverse(platforms,config,owners):
 def start_discovery(platforms,images,config):
     owners={}
     for p in platforms:
-        if p.get('category')!='accessoire': continue
+        if p.get('category')=='logiciel': continue
         for n in names(p,config): owners.setdefault(n,set()).add(p['name'])
-    targets=[p for p in platforms if p.get('category')=='accessoire' and key(p['name']) not in images]
-    targets.sort(key=lambda p:p['name'])
+    targets=[p for p in platforms if p.get('category')!='logiciel' and key(p['name']) not in images]
+    targets.sort(key=lambda p:(p.get('category')=='accessoire',p['name']))
     pool=concurrent.futures.ThreadPoolExecutor(max_workers=2)
     return pool,pool.submit(vanamo,targets,config,owners),pool.submit(openverse,targets,config,owners)
 

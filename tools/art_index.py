@@ -288,7 +288,7 @@ def search_missing_hardware(platforms, images, free_license, config):
         key=p['name']
         previous=cached.get(key,{})
         is_acc=p.get('category')=='accessoire'
-        if (not is_acc or previous.get('schema')==4) and (previous.get('files') or now-previous.get('at',0)<7*86400):
+        if previous.get('files') or (previous.get('schema')==5 and now-previous.get('at',0)<7*86400):
             stats['commons_search_cache_hits']+=1
             found=previous.get('files',[])
         else:
@@ -344,7 +344,7 @@ def search_missing_hardware(platforms, images, free_license, config):
                     time.sleep(1.2)
                     if ranked: break
                 found=list(dict.fromkeys(file for score,file in sorted(ranked,reverse=True)))[:4]
-                cached[key]={'at':now,'files':found,'schema':4}
+                cached[key]={'at':now,'files':found,'schema':5}
             except Exception as e:
                 print('Commons search:',key,str(e))
                 if getattr(e,'code',None) in (429,503) or 'maxlag' in str(e).lower(): break

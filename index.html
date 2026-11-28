@@ -1139,7 +1139,7 @@ resolveArt=async function(job){
  const prev=rvPagesPreview(job.key);if(prev){artShow(job,prev);return}
  const [name,n]=JSON.parse(job.key),p=findPlatform(name),key=name==='pcb'?JSON.stringify([name,n]):p?rvPagesKey(p,n):''
  const entry=rvPages.index.images[key],url=rvPagesURL(typeof entry==='string'?entry:entry?.path,'media')
- if(url){const blob=await rvPagesMedia(url);if(blob){artShow(job,{url,blob,source:entry?.fixed?'Photo fixe publique':'Catalogue publié',credit:entry?.credit||''});return}}
+ if(url){const blob=await rvPagesMedia(url);if(blob){artShow(job,{url,blob,source:entry?.illustrative?'Châssis commun · révision non identifiée':entry?.fixed?'Photo fixe publique':'Catalogue publié',credit:entry?.credit||''});return}}
  if(!active()||!rvPages.remote||!n||!p?.system){artShow(job,null);return}
  const candidates=await rvPagesCandidates(p,n)
  if(!active())return

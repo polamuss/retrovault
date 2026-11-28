@@ -52,7 +52,9 @@
       "magnavox odyssey"
     ],
     "PET": [
-      "commodore pet"
+      "commodore pet",
+      "Commodore PET",
+      "Commodore PET 2001"
     ],
     "Pico": [
       "sega pico"
@@ -685,6 +687,133 @@
     "Philips CD-i Roller Controller": [
       "CD-i roller controller",
       "CDi trackball"
+    ],
+    "Mark III": [
+      "Sega Mark III console"
+    ],
+    "TRS-80": [
+      "Tandy TRS 80 Model I",
+      "Radio Shack TRS 80 Model 1"
+    ],
+    "SNES originale PAL": [
+      "PAL SNES",
+      "PAL Super Nintendo",
+      "SNSP-001"
+    ],
+    "SNES Jr.": [
+      "SNES Model 2",
+      "SNES Jr",
+      "SNS-101"
+    ],
+    "PS4 originale": [
+      "PlayStation 4 original console",
+      "PS4 original console"
+    ],
+    "PS4 Slim": [
+      "PlayStation 4 Slim",
+      "PS4 Slim"
+    ],
+    "PS5 originale avec lecteur": [
+      "PlayStation 5 disc edition",
+      "PS5 disc edition"
+    ],
+    "PS5 originale Digital": [
+      "PlayStation 5 Digital Edition",
+      "PS5 Digital Edition"
+    ],
+    "PS5 Slim avec lecteur": [
+      "PS5 Slim Disc Edition",
+      "PlayStation 5 Slim disc edition"
+    ],
+    "PS5 Slim Digital": [
+      "PS5 Slim Digital Edition",
+      "PlayStation 5 Slim Digital"
+    ],
+    "PS5 Pro": [
+      "PlayStation 5 Pro",
+      "PS5 Pro"
+    ],
+    "PSP Street": [
+      "PSP E1000",
+      "PSP Street"
+    ],
+    "PS Vita OLED": [
+      "PS Vita 1000",
+      "PlayStation Vita 1101",
+      "PS Vita OLED"
+    ],
+    "Mega Drive Model 1": [
+      "Mega Drive MK1",
+      "Mega Drive Model 1"
+    ],
+    "Mega Drive Model 2": [
+      "Mega Drive II",
+      "Mega Drive Model 2"
+    ],
+    "Genesis Model 1": [
+      "Sega Genesis Mod1",
+      "Genesis Model 1"
+    ],
+    "Saturn Model 1": [
+      "Sega Saturn Mk1",
+      "Sega Saturn Model 1"
+    ],
+    "Saturn Model 2": [
+      "Sega Saturn Mk2",
+      "Sega Saturn Model 2"
+    ],
+    "Xbox 360 originale": [
+      "Xbox 360 Pro console",
+      "Xbox 360 original console"
+    ],
+    "Xbox One S All-Digital": [
+      "Xbox One S All Digital Edition"
+    ],
+    "Atari VCS Heavy Sixer": [
+      "Atari 2600 Heavy Sixer"
+    ],
+    "Atari VCS Light Sixer": [
+      "Atari 2600 Light Sixer"
+    ],
+    "Atari 5200 deux ports": [
+      "Atari 5200 2 port"
+    ],
+    "Neo Geo CD Front Loader": [
+      "Neo Geo CD FrontLoader",
+      "Neo Geo CD Front Loader"
+    ],
+    "CoreGrafx II": [
+      "PC Engine CoreGrafx II"
+    ],
+    "GoldStar 3DO": [
+      "GoldStar 3DO GDO 101"
+    ],
+    "Sanyo TRY 3DO": [
+      "Sanyo TRY 3DO",
+      "Sanyo IMP 21J"
+    ],
+    "Intellivision II": [
+      "Intellivision II",
+      "Intellivision 2"
+    ],
+    "INTV System III": [
+      "INTV System III"
+    ],
+    "ZX Spectrum 16K / 48K": [
+      "ZX Spectrum 48K",
+      "ZX Spectrum 16K"
+    ],
+    "ZX Spectrum+": [
+      "ZX Spectrum Plus"
+    ],
+    "ZX Spectrum 128": [
+      "ZX Spectrum 128K"
+    ],
+    "ZX Spectrum +2": [
+      "ZX Spectrum Plus 2"
+    ],
+    "ZX Spectrum +3": [
+      "ZX Spectrum Plus 3"
     ]
   },
   "files": {
@@ -858,16 +987,21 @@
       "Super Famicom Jr.png"
     ],
     "SNES Jr.": [
-      "SNES Jr.png"
+      "SNES Jr.png",
+      "SNES-Mod2-Console-Set.png",
+      "SNES-Mod2-Console-Set.jpg"
     ],
     "PS3 Fat": [
       "PS3-Fat.png"
     ],
     "PS4 originale": [
-      "PS4.png"
+      "PS4.png",
+      "Sony-PlayStation-4-PS4-Console-wDualShock-4.jpg",
+      "Sony-PlayStation-4-Console-FL.jpg"
     ],
     "PS4 Slim": [
-      "PS4 Slim.png"
+      "PS4 Slim.png",
+      "Sony-PlayStation-4-Slim-Console-FL.jpg"
     ],
     "PS4 Pro": [
       "PS4 Pro.png"
@@ -882,16 +1016,22 @@
       "PSP-3000.png"
     ],
     "PS Vita OLED": [
-      "Vita OLED.png"
+      "Vita OLED.png",
+      "PlayStation-Vita-1101-FL.jpg",
+      "PlayStation-Vita-1101-FR.jpg",
+      "PS Vita 1000.jpg"
     ],
     "Master System originale": [
       "SMS.png"
     ],
     "Mega Drive Model 1": [
-      "Sega Mega Drive - European PAL Model 1.jpg"
+      "Sega Mega Drive - European PAL Model 1.jpg",
+      "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
     ],
     "Genesis Model 1": [
-      "Genesis Model 1.png"
+      "Genesis Model 1.png",
+      "Sega-Genesis-Mod1-Set.png",
+      "Sega-Genesis-Mod1-Set.jpg"
     ],
     "Genesis Model 2": [
       "Genesis Model 2.png"
@@ -900,13 +1040,18 @@
       "Genesis Model 3.png"
     ],
     "Saturn Model 1": [
-      "Saturn Model 1.png"
+      "Saturn Model 1.png",
+      "Sega-Saturn-Console-Set-Mk1.png"
     ],
     "Saturn Model 2": [
-      "Saturn Model 2.png"
+      "Saturn Model 2.png",
+      "Sega-Saturn-Console-Set-Mk2.png",
+      "Sega-Saturn-Console-Set-Mk2.jpg"
     ],
     "Xbox 360 originale": [
-      "Xbox 360.png"
+      "Xbox 360.png",
+      "Xbox-360-Pro-wController.jpg",
+      "Xbox-360-Pro-wController.png"
     ],
     "Xbox 360 S": [
       "Xbox 360 S.png"
@@ -921,7 +1066,8 @@
       "Xbox Series S.png"
     ],
     "Atari VCS Heavy Sixer": [
-      "Atari-2600-Heavy-Sixer-2K.jpg"
+      "Atari-2600-Heavy-Sixer-2K.jpg",
+      "Atari-2600-Wood-6Sw-Set.png"
     ],
     "Atari 2600 Darth Vader": [
       "Atari-2600-Vader.png"
@@ -957,13 +1103,17 @@
       "Panasonic 3DO FZ-10.png"
     ],
     "GoldStar 3DO": [
-      "GoldStar 3DO GDO-101M.png"
+      "GoldStar 3DO GDO-101M.png",
+      "GoldStar-3DO-Console.jpg"
     ],
     "Sanyo TRY 3DO": [
-      "Sanyo 3DO TRY.png"
+      "Sanyo 3DO TRY.png",
+      "Sanyo TRY 3DO.jpg"
     ],
     "Intellivision II": [
-      "Intellivision II.png"
+      "Intellivision II.png",
+      "Intellivision-II-Console-Set.png",
+      "Intellivision-II-Console-Set.jpg"
     ],
     "Cassette Vision": [
       "Epoch-Cassette-Vision-Console.jpg"
@@ -975,7 +1125,9 @@
       "Casio-PV1000-Console-Set.jpg"
     ],
     "Mark III": [
-      "MarkIII.png"
+      "MarkIII.png",
+      "Sega-Mark-III-Console-Set.png",
+      "Sega-Mark-III-Console-Set.jpg"
     ],
     "Wii Mini": [
       "Wii Mini.png"
@@ -1098,6 +1250,226 @@
     ],
     "Sega Mega Drive Arcade Power Stick": [
       "Sega-Genesis-Arcade-Stick.jpg"
+    ],
+    "New Nintendo 3DS": [
+      "New Nintendo 3DS.jpg",
+      "New-Nintendo-3DS.jpg"
+    ],
+    "PET": [
+      "Commodore PET 2001.jpg",
+      "Commodore PET.jpg"
+    ],
+    "TRS-80": [
+      "TRS-80 Model I.jpg",
+      "TRS-80 Model 1.jpg"
+    ],
+    "SNES originale PAL": [
+      "SNES-Mod1-PAL-Console-Set.png",
+      "SNES-Mod1-PAL-Console-Set.jpg",
+      "PAL-SNES.png"
+    ],
+    "GameCube DOL-101": [
+      "Nintendo GameCube DOL-101.jpg"
+    ],
+    "Wii U Basic 8 Go": [
+      "Wii U white console and GamePad.jpg",
+      "Wii U Basic Set.jpg"
+    ],
+    "Wii U Premium 32 Go": [
+      "Wii U Console and Gamepad.png"
+    ],
+    "PS2 Fat 10000/15000/18000": [
+      "PS2 SCPH-10000.jpg"
+    ],
+    "PS2 Fat 50000": [
+      "PlayStation 2 SCPH-50000.jpg"
+    ],
+    "PS2 Slim 70000": [
+      "PS2-Slim-Console-Set.png",
+      "PS2-Slim-Console-Set.jpg"
+    ],
+    "PS2 Slim 90000": [
+      "PlayStation 2 SCPH-90000.jpg"
+    ],
+    "PS5 originale avec lecteur": [
+      "PlayStation 5 and DualSense.jpg",
+      "PlayStation 5 Disc Edition.jpg"
+    ],
+    "PS5 originale Digital": [
+      "PlayStation 5 Digital Edition.jpg"
+    ],
+    "PS5 Slim avec lecteur": [
+      "PlayStation 5 Slim.jpg",
+      "PS5 Slim Disc Edition.jpg"
+    ],
+    "PS5 Slim Digital": [
+      "PlayStation 5 Slim Digital Edition.jpg"
+    ],
+    "PS5 Pro": [
+      "PlayStation 5 Pro.jpg"
+    ],
+    "PSP Street": [
+      "PSP-E1000.jpg",
+      "PSP Street.jpg"
+    ],
+    "Mega Drive Model 2": [
+      "Sega-Mega-Drive-II-Console-Set.jpg",
+      "Sega Mega Drive 2.jpg"
+    ],
+    "Xbox One S All-Digital": [
+      "Xbox One S All-Digital Edition.jpg"
+    ],
+    "Atari VCS Light Sixer": [
+      "Atari 2600 Light Sixer.jpg"
+    ],
+    "Atari 5200 deux ports": [
+      "Atari-5200-2-Port-wController-L.jpg"
+    ],
+    "Neo Geo CD Front Loader": [
+      "Neo-Geo-CD-FrontLoader-wController-FL.png",
+      "Neo-Geo-CD-Console-Set.png"
+    ],
+    "CoreGrafx II": [
+      "PC Engine CoreGrafx II.jpg",
+      "PC Engine CoreGrafx II.png"
+    ],
+    "INTV System III": [
+      "INTV System III.jpg"
+    ],
+    "ZX Spectrum 16K / 48K": [
+      "ZX Spectrum 48k.jpg",
+      "ZX-Spectrum-48K.jpg"
+    ],
+    "ZX Spectrum+": [
+      "ZX Spectrum Plus.jpg"
+    ],
+    "ZX Spectrum 128": [
+      "ZX Spectrum 128.jpg",
+      "ZX Spectrum 128K.jpg"
+    ],
+    "ZX Spectrum +2": [
+      "ZX Spectrum +2.jpg",
+      "ZX Spectrum Plus 2.jpg"
+    ],
+    "ZX Spectrum +3": [
+      "ZX Spectrum +3.jpg",
+      "ZX Spectrum Plus 3.jpg"
+    ],
+    "Amstrad CPC 464": [
+      "Amstrad CPC 464.jpg",
+      "Amstrad CPC464.jpg"
+    ],
+    "Amstrad CPC 664": [
+      "Amstrad CPC 664.jpg",
+      "Amstrad CPC664.jpg"
+    ],
+    "Amstrad CPC 6128": [
+      "Amstrad CPC 6128.jpg",
+      "Amstrad CPC6128.jpg"
+    ],
+    "Amstrad 464 Plus": [
+      "Amstrad 464 Plus.jpg"
+    ],
+    "Amstrad 6128 Plus": [
+      "Amstrad 6128 Plus.jpg"
+    ],
+    "Amiga 1000": [
+      "Amiga 1000.jpg",
+      "Commodore Amiga 1000.jpg"
+    ],
+    "Amiga 500": [
+      "Amiga500 system.jpg",
+      "Amiga 500.jpg"
+    ],
+    "Amiga 500 Plus": [
+      "Amiga 500 Plus.jpg",
+      "Amiga 500+.jpg"
+    ],
+    "Amiga 600": [
+      "Amiga 600.jpg",
+      "Commodore Amiga 600.jpg"
+    ],
+    "Amiga 2000": [
+      "Amiga 2000.jpg",
+      "Commodore Amiga 2000.jpg"
+    ],
+    "Amiga 3000": [
+      "Amiga 3000.jpg",
+      "Commodore Amiga 3000.jpg"
+    ],
+    "Amiga 4000": [
+      "Amiga 4000.jpg",
+      "Commodore Amiga 4000.jpg"
+    ],
+    "Sufami Turbo": [
+      "Sufami Turbo.jpg",
+      "Bandai-Sufami-Turbo.jpg"
+    ],
+    "Neo Geo AES Arcade Stick": [
+      "Neo-Geo-AES-Controller.jpg",
+      "Neo-Geo-AES-Controller-FL.jpg"
+    ],
+    "Super Multitap": [
+      "SNES-Super-Multitap.jpg"
+    ],
+    "Game Boy Battery Pack": [
+      "Game-Boy-Rechargeable-Battery-Pack.jpg"
+    ],
+    "GameCube Controller Adapter for Wii U": [
+      "Wii U GameCube Controller Adapter.jpg"
+    ],
+    "Game Gear TV Tuner": [
+      "Sega-Game-Gear-TV-Tuner.jpg"
+    ],
+    "Dreamcast VGA Box": [
+      "Sega-Dreamcast-VGA-Box.jpg"
+    ],
+    "Manette PlayStation originale": [
+      "PSX-Controller.jpg",
+      "PSX-Controller-FL.jpg"
+    ],
+    "PlayStation Dual Analog Controller": [
+      "PlayStation-Dual-Analog-Controller.jpg"
+    ],
+    "PlayStation 2 Network Adapter": [
+      "PS2-Network-Adaptor.jpg",
+      "Sony-PlayStation-2-Network-Adaptor.jpg"
+    ],
+    "PlayStation Move Navigation Controller": [
+      "Sony-PlayStation-Move-Navigator.jpg"
+    ],
+    "Xbox Memory Unit": [
+      "Xbox-Memory-Unit.jpg"
+    ],
+    "Xbox 360 Memory Unit": [
+      "Xbox-360-512MB-MemCard.jpg"
+    ],
+    "Xbox 360 Wireless Speed Wheel": [
+      "Xbox 360 Wireless Speed Wheel.jpg"
+    ],
+    "Xbox Adaptive Controller": [
+      "Xbox Adaptive Controller V&A.JPG"
+    ],
+    "Atari CX22 Trak-Ball": [
+      "Atari CX22 Trak-Ball.jpg"
+    ],
+    "Atari CX53 Trak-Ball": [
+      "Atari CX53 Trak-Ball.jpg"
+    ],
+    "Atari ProLine Joystick": [
+      "Atari-7800-Controller.jpg"
+    ],
+    "Vectrex 3-D Imager": [
+      "Vectrex 3D Imager.jpg"
+    ],
+    "PC Engine Avenue Pad 3": [
+      "PC Engine Avenue Pad 3.jpg"
+    ],
+    "PC Engine Avenue Pad 6": [
+      "PC Engine Avenue Pad 6.jpg"
+    ],
+    "Commodore 1351 Mouse": [
+      "Commodore 1351 mouse.jpg"
     ]
   },
   "articles": {
@@ -1199,5 +1571,16 @@
     "Manette Amiga CD32": [
       "Amiga CD32 controllers"
     ]
+  },
+  "shared_chassis": {
+    "Family Computer": "Famicom",
+    "PC Engine originale": "PC Engine",
+    "Master System originale": "Master System",
+    "Nintendo Switch autonomie améliorée": "Nintendo Switch originale",
+    "Xbox originale 1.6 / 1.6b": "Xbox originale révisions 1.0 à 1.5",
+    "Dreamcast VA1": "Dreamcast",
+    "Dreamcast VA2.1": "Dreamcast",
+    "Game Boy Advance SP AGS-001": "Game Boy Advance SP",
+    "Game Boy Advance SP AGS-101": "Game Boy Advance SP"
   }
 }

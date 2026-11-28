@@ -166,7 +166,11 @@ def fetch_public_hardware(out, platforms, images):
     for name,photos in config.get('files',{}).items():
         for photo in photos: add(photo,name)
     stats['commons_candidates']=sum(map(len,files.values()))
+    last_request=0.0
     def request(url,limit):
+        nonlocal last_request
+        time.sleep(max(0,4.0-(time.monotonic()-last_request)))
+        last_request=time.monotonic()
         req=urllib.request.Request(url,headers={'User-Agent':ua,'Accept':'*/*'})
         with urllib.request.urlopen(req,timeout=30) as r:
             if urllib.parse.urlparse(r.geturl()).hostname not in ('commons.wikimedia.org','upload.wikimedia.org'):
@@ -292,15 +296,34 @@ def fetch_public_hardware(out, platforms, images):
         stats.update(search_stats)
         for name,photo in candidates: add(photo,name)
         stats['commons_candidates']+=sum(map(len,files.values()))
-        process_files()
+        commons_ok=process_files()
         files.clear()
         common,external,source_stats=resolve_discovery(tasks)
         stats.update(source_stats)
         for name,photo in common: add(photo,name)
-        process_files()
+        if commons_ok: process_files()
         stats['flickr_accessories_published']=publish_external(out,images,external)
     else:
         stats['flickr_accessories_published']=publish_external(out,images,{})
+    # Reuse a known photo only for explicitly documented common exterior designs.
+    # This is not a claim that the pictured internal revision was identified.
+    shared=0
+    for target,source in config.get('shared_chassis',{}).items():
+        target_key=json.dumps(['hardware',target],ensure_ascii=False,separators=(',',':'))
+        source_key=json.dumps(['hardware',source],ensure_ascii=False,separators=(',',':'))
+        if target_key in images or source_key not in images: continue
+        entry=images[source_key]
+        if entry.get('illustrative'): continue
+        images[target_key]={**entry,'illustrative':True,'credit':('Chassis commun, revision exacte non identifiee. Photo de '+source+' - '+entry.get('credit',''))}
+        shared+=1
+    stats['console_shared_chassis_photos']=shared
+    consoles=[p for p in platforms if p.get('category') not in ('accessoire','logiciel')]
+    stats['consoles_total']=len(consoles)
+    stats['consoles_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in consoles)
+    stats['consoles_without_photo']=stats['consoles_total']-stats['consoles_with_photo']
+    stats['consoles_photo_percent']=round(100*stats['consoles_with_photo']/max(1,stats['consoles_total']),2)
+    stats['consoles_missing_names']=[p['name'] for p in consoles if json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images]
+    print('Consoles sans photo:',json.dumps(stats['consoles_missing_names'],ensure_ascii=False))
     stats['hardware_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in platforms if p.get('category')!='logiciel')
     stats['hardware_without_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images for p in platforms if p.get('category')!='logiciel')
     accessories=[p for p in platforms if p.get('category')=='accessoire']
