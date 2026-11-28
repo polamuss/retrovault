@@ -236,18 +236,36 @@ def fetch_public_hardware(out, platforms, images):
                     if license=='public domain' and meta.get('Copyrighted',{}).get('value','').lower()=='true':
                         stats['commons_skipped']+=1
                         continue
-                    url=info.get('thumburl') or info.get('url','')
-                    source=info.get('descriptionurl','')
-                    if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org' or urllib.parse.urlparse(source).hostname!='commons.wikimedia.org':
-                        raise ValueError('source non valide')
-                    if info.get('mime') not in ('image/png','image/jpeg','image/webp') or (not info.get('thumburl') and info.get('size',0)>30*1024*1024):
+                    # Commons can omit descriptionurl or return a thumbnail on a different host.
+                    # Use the canonical File page supplied by the API and only trusted original/thumbnail URLs.
+                    source='https://commons.wikimedia.org/wiki/'+urllib.parse.quote(title.replace(' ','_'),safe=':')
+                    def trusted_image(value):
+                        try:
+                            u=urllib.parse.urlsplit(value or '')
+                            return u.scheme=='https' and u.hostname=='upload.wikimedia.org' and not u.username and not u.password and not u.port and u.path.startswith('/wikipedia/commons/')
+                        except ValueError: return False
+                    original=info.get('url','')
+                    thumb=info.get('thumburl','')
+                    urls=[u for u in dict.fromkeys((thumb,original)) if trusted_image(u)]
+                    if not urls:
+                        stats['commons_skipped']+=1
+                        print('Commons URL absente ou non autorisee:',photo)
+                        continue
+                    url=urls[0]
+                    if info.get('mime') not in ('image/png','image/jpeg','image/webp') or (url==original and info.get('size',0)>30*1024*1024):
                         stats['commons_skipped']+=1
                         continue
-                    if not info.get('thumburl') and info.get('width',0)*info.get('height',0)>40_000_000:
+                    if url==original and info.get('width',0)*info.get('height',0)>40_000_000:
                         stats['commons_skipped']+=1
                         continue
-                    data=request(url,30*1024*1024)
+                    try:
+                        data=request(url,30*1024*1024)
+                    except (OSError,ValueError) as error:
+                        if getattr(error,'code',None) in (429,503) or len(urls)<2 or info.get('size',0)>30*1024*1024 or info.get('width',0)*info.get('height',0)>40_000_000: raise
+                        time.sleep(1)
+                        data=request(urls[1],30*1024*1024)
                     with Image.open(BytesIO(data)) as raw:
+                        if raw.width*raw.height>40_000_000: raise ValueError('dimensions trop grandes')
                         im=ImageOps.exif_transpose(raw).convert('RGBA')
                         im.thumbnail((480,480),Image.Resampling.LANCZOS)
                         buf=BytesIO()
@@ -289,6 +307,9 @@ def fetch_public_hardware(out, platforms, images):
     stats['accessories_total']=len(accessories)
     stats['accessories_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in accessories)
     stats['accessories_without_photo']=stats['accessories_total']-stats['accessories_with_photo']
+    stats['accessories_photo_percent']=round(100*stats['accessories_with_photo']/max(1,stats['accessories_total']),2)
+    stats['accessories_missing_names']=[p['name'] for p in accessories if json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images]
+    print('Accessoires sans photo:',json.dumps(stats['accessories_missing_names'],ensure_ascii=False))
     return stats
 
 def write_image_credits(out,images):
