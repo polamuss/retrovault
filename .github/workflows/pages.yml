@@ -27,14 +27,14 @@ jobs:
     uses: ./.github/workflows/build-catalog.yml
     with:
       stage: first
-      lookup: ${{ github.event_name == 'workflow_dispatch' && (inputs.steamgriddb || inputs.steamgriddb_long) }}
-      long_scan: ${{ github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long }}
-      refresh_sources: ${{ github.event_name == 'workflow_dispatch' && inputs.refresh_sources }}
-      publish: ${{ !(github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) }}
+      lookup: ${{ ((github.event_name == 'workflow_dispatch' && (inputs.steamgriddb || inputs.steamgriddb_long)) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) }}
+      long_scan: ${{ ((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) }}
+      refresh_sources: ${{ (github.event_name == 'workflow_dispatch' && inputs.refresh_sources) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes') }}
+      publish: ${{ !((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) }}
     secrets: inherit
   scan2:
     needs: build
-    if: ${{ inputs.steamgriddb_long && needs.build.outputs.continue_scan == 'true' }}
+    if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) && needs.build.outputs.continue_scan == 'true' }}
     uses: ./.github/workflows/build-catalog.yml
     with:
       stage: second
@@ -54,7 +54,7 @@ jobs:
     secrets: inherit
   publish:
     needs: [build, scan2, scan3]
-    if: ${{ always() && !cancelled() && inputs.steamgriddb_long && needs.build.result == 'success' && (needs.scan2.result == 'success' || needs.scan2.result == 'skipped') && (needs.scan3.result == 'success' || needs.scan3.result == 'skipped') }}
+    if: ${{ always() && !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) && needs.build.result == 'success' && (needs.scan2.result == 'success' || needs.scan2.result == 'skipped') && (needs.scan3.result == 'success' || needs.scan3.result == 'skipped') }}
     uses: ./.github/workflows/build-catalog.yml
     with:
       stage: final
@@ -67,7 +67,7 @@ jobs:
       pages: write
       id-token: write
     needs: [build, scan2, scan3, publish]
-    if: ${{ always() && !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || (!inputs.steamgriddb_long && needs.publish.result == 'skipped')) }}
+    if: ${{ always() && !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || (!((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault: lancer recherche longue des jaquettes')) && needs.publish.result == 'skipped')) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
