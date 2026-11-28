@@ -231,9 +231,13 @@
       "Switch AC Adapter"
     ],
     "Nintendo Switch Joy-Con Wheel": [
+      "Joy Con Wheel",
+      "Joy-Con steering wheel",
       "Switch Joy-Con Wheel"
     ],
     "Nintendo Switch Leg Strap": [
+      "Ring Fit Adventure leg strap",
+      "Switch leg strap",
       "Ring Fit Leg Strap"
     ],
     "PlayStation DualShock": [
@@ -389,10 +393,14 @@
       "Commodore 1541 Floppy Drive"
     ],
     "Atari CX22 Trak-Ball": [
+      "Atari CX22 trackball",
+      "Atari CX22 trak ball",
       "Atari CX22 Trackball",
       "Atari CX22 Trak Ball"
     ],
     "Atari CX53 Trak-Ball": [
+      "Atari 5200 trackball",
+      "Atari CX53 trackball",
       "Atari CX53 Trackball",
       "Atari CX53 Trak Ball"
     ],
@@ -433,14 +441,22 @@
       "PC Engine multitap"
     ],
     "NES RF Switch": [
+      "NES RF switch",
+      "NES-003",
+      "Nintendo RF switch",
       "Nintendo NES RF switch",
       "NES RF adapter"
     ],
     "Arkanoid Vaus Controller (NES)": [
+      "Arkanoid Vaus",
+      "Taito Vaus",
+      "NES Vaus controller",
       "NES Arkanoid Vaus",
       "Taito Vaus controller"
     ],
     "U-Force": [
+      "U Force",
+      "Broderbund U-Force",
       "NES U Force",
       "Broderbund U Force"
     ],
@@ -457,8 +473,9 @@
       "N64 VRU"
     ],
     "Nintendo 64 microphone VRU": [
-      "Nintendo 64 VRU microphone",
-      "N64 microphone"
+      "N64 microphone",
+      "Nintendo 64 voice recognition microphone",
+      "Nintendo 64 VRU microphone"
     ],
     "Nintendo 64 Mouse": [
       "N64 mouse",
@@ -485,6 +502,8 @@
       "DS Rumble Pak"
     ],
     "Nintendo DS Headset": [
+      "NTR-019",
+      "Nintendo DS headset",
       "DS headset",
       "Nintendo DS microphone headset"
     ],
@@ -496,22 +515,27 @@
       "3DS XL Circle Pad Pro"
     ],
     "Wii LAN Adapter": [
-      "Wii LAN adapter",
-      "RVL-015"
+      "RVL-015",
+      "Nintendo Wii LAN adapter",
+      "Wii LAN adapter"
     ],
     "Wii Component AV Cable": [
-      "Wii component cable",
-      "RVL-011"
+      "RVL-011",
+      "Wii component video cable",
+      "Wii component cable"
     ],
     "GameCube Controller Adapter for Wii U": [
       "Wii U GameCube Controller Adapter",
       "WUP-028"
     ],
     "Wii U GamePad Charging Cradle": [
+      "WUP-014",
       "Wii U charging cradle",
       "Wii U GamePad cradle"
     ],
     "Wii U GamePad Stand": [
+      "WUP-016",
+      "Wii U stand",
       "Wii U GamePad stand"
     ],
     "Joy-Con Grip": [
@@ -528,14 +552,18 @@
       "SegaScope glasses"
     ],
     "Sega Team Player": [
+      "Genesis team player",
+      "Sega team player",
       "Sega Genesis Team Player",
       "Mega Drive Team Player"
     ],
     "Game Gear Gear-to-Gear Cable": [
-      "Game Gear link cable",
-      "Gear to Gear cable"
+      "Gear to Gear cable",
+      "Game Gear link cable"
     ],
     "Game Gear Super Wide Gear": [
+      "Super wide gear",
+      "Game Gear magnifier",
       "Game Gear wide gear",
       "Super Wide Gear"
     ],
@@ -544,31 +572,40 @@
       "Saturn Arcade Racer"
     ],
     "Sega Saturn Virtua Stick": [
-      "Saturn Virtua Stick"
+      "Saturn Virtua Stick",
+      "HSS-0136",
+      "HSS-0130"
     ],
     "Sega Saturn Backup Memory Cartridge": [
+      "Saturn backup RAM",
+      "Saturn backup memory",
       "Saturn backup memory cartridge",
       "Saturn backup RAM cartridge"
     ],
     "Sega Saturn RAM Cartridge 1 MB": [
-      "Saturn 1MB RAM cartridge",
-      "Saturn 1 MB RAM cartridge"
+      "Saturn 1MB RAM",
+      "Saturn 1 MB RAM cartridge",
+      "Saturn 1MB RAM cartridge"
     ],
     "Sega Saturn RAM Cartridge 4 MB": [
-      "Saturn 4MB RAM cartridge",
-      "Saturn 4 MB RAM cartridge"
+      "Saturn 4MB RAM",
+      "Saturn 4 MB RAM cartridge",
+      "Saturn 4MB RAM cartridge"
     ],
     "Sega Saturn Video CD Card": [
-      "Saturn Video CD card",
-      "Saturn VCD card"
+      "Saturn VCD card",
+      "Saturn video CD card",
+      "Saturn Video CD card"
     ],
     "Dreamcast Maracas": [
       "Dreamcast Samba de Amigo maracas",
       "Sega Dreamcast maracas"
     ],
     "Dreamcast Racing Controller": [
-      "Dreamcast racing wheel",
-      "Dreamcast steering wheel"
+      "Dreamcast steering wheel",
+      "Dreamcast racing controller",
+      "HKT-7400",
+      "Dreamcast racing wheel"
     ],
     "PlayStation Dual Analog Controller": [
       "PS1 Dual Analog Controller",
@@ -602,6 +639,8 @@
       "PlayStation navigation controller"
     ],
     "Xbox DVD Playback Kit": [
+      "Xbox DVD remote",
+      "Xbox DVD movie playback kit",
       "Xbox DVD remote kit",
       "Xbox DVD playback kit"
     ],
@@ -618,10 +657,14 @@
       "Xbox 360 messenger kit"
     ],
     "Atari CX50 Keyboard Controllers": [
+      "Atari CX50 keyboard controller",
+      "Atari keyboard controller",
       "Atari CX50",
       "Atari keyboard controllers"
     ],
     "Atari ProLine Joystick": [
+      "Atari 7800 Proline",
+      "Atari 7800 joystick",
       "Atari 7800 ProLine controller",
       "Atari ProLine controller"
     ],
@@ -631,6 +674,7 @@
     ],
     "Atari Lynx ComLynx Cable": [
       "ComLynx cable",
+      "Lynx link cable",
       "Atari Lynx link cable"
     ],
     "ColecoVision Expansion Module 1": [
@@ -647,10 +691,12 @@
     ],
     "Intellivision Music Synthesizer": [
       "Intellivision music keyboard",
+      "Intellivision music synthesizer",
       "Mattel music synthesizer"
     ],
     "Vectrex 3-D Imager": [
-      "Vectrex 3D imager"
+      "Vectrex 3D imager",
+      "Vectrex 3 D imager"
     ],
     "Neo Geo AES Memory Card": [
       "Neo Geo memory card",
@@ -681,10 +727,14 @@
       "TurboGrafx 16 TurboBooster"
     ],
     "Philips CD-i Digital Video Cartridge": [
+      "CDi digital video cartridge",
+      "CD-i DVC",
       "CD-i digital video cartridge",
       "CDi DVC"
     ],
     "Philips CD-i Roller Controller": [
+      "CDi roller controller",
+      "CD-i trackball",
       "CD-i roller controller",
       "CDi trackball"
     ],
@@ -726,6 +776,8 @@
       "PlayStation 5 Slim disc edition"
     ],
     "PS5 Slim Digital": [
+      "PS5 slim digital edition",
+      "PlayStation 5 Slim Digital Edition",
       "PS5 Slim Digital Edition",
       "PlayStation 5 Slim Digital"
     ],
@@ -776,7 +828,8 @@
       "Atari 2600 Light Sixer"
     ],
     "Atari 5200 deux ports": [
-      "Atari 5200 2 port"
+      "Atari 5200 2 port",
+      "Atari 5200 two port"
     ],
     "Neo Geo CD Front Loader": [
       "Neo Geo CD FrontLoader",
@@ -814,6 +867,82 @@
     ],
     "ZX Spectrum +3": [
       "ZX Spectrum Plus 3"
+    ],
+    "Acclaim Double Player": [
+      "Acclaim Double Player",
+      "Acclaim wireless double player"
+    ],
+    "Super Famicom NTT Data Keypad": [
+      "NTT Data controller",
+      "Super Famicom NTT data controller",
+      "NTT Data keypad"
+    ],
+    "Sega Control Stick": [
+      "Sega Master System control stick",
+      "Sega control stick"
+    ],
+    "Dreamcast VGA Box": [
+      "Dreamcast VGA adapter",
+      "Dreamcast VGA box",
+      "HKT-8100"
+    ],
+    "Xbox Memory Unit": [
+      "Original Xbox memory unit",
+      "Xbox memory card"
+    ],
+    "ColecoVision Roller Controller": [
+      "Coleco roller controller",
+      "Colecovision roller controller"
+    ],
+    "WonderSwan WonderGate": [
+      "WonderGate",
+      "Wonder Gate"
+    ],
+    "Commodore 1351 Mouse": [
+      "Commodore 1351",
+      "C1351 mouse"
+    ],
+    "PlayStation SCPH-3000": [
+      "PlayStation SCPH 3000",
+      "SCPH-3000"
+    ],
+    "PlayStation SCPH-3500": [
+      "PlayStation SCPH 3500",
+      "SCPH-3500"
+    ],
+    "PlayStation SCPH-500x": [
+      "PlayStation SCPH 5000",
+      "SCPH-5001",
+      "SCPH-5002"
+    ],
+    "PlayStation SCPH-700x": [
+      "PlayStation SCPH 7000",
+      "SCPH-7001",
+      "SCPH-7002"
+    ],
+    "PlayStation SCPH-750x": [
+      "PlayStation SCPH 7500",
+      "SCPH-7501",
+      "SCPH-7502"
+    ],
+    "PlayStation SCPH-900x": [
+      "PlayStation SCPH 9000",
+      "SCPH-9001",
+      "SCPH-9002"
+    ],
+    "PS2 Fat 10000/15000/18000": [
+      "PS2 SCPH-10000",
+      "SCPH-15000",
+      "SCPH-18000"
+    ],
+    "PS2 Fat 50000": [
+      "PS2 SCPH-50000",
+      "SCPH-50001",
+      "SCPH-50004"
+    ],
+    "GameCube DOL-101": [
+      "GameCube DOL 101",
+      "DOL-101"
     ]
   },
   "files": {
@@ -995,11 +1124,13 @@
       "PS3-Fat.png"
     ],
     "PS4 originale": [
+      "Sony-PlayStation-4-PS4-Console-FL.jpg",
       "PS4.png",
       "Sony-PlayStation-4-PS4-Console-wDualShock-4.jpg",
       "Sony-PlayStation-4-Console-FL.jpg"
     ],
     "PS4 Slim": [
+      "PlayStation 4 Slim video game console.jpg",
       "PS4 Slim.png",
       "Sony-PlayStation-4-Slim-Console-FL.jpg"
     ],
@@ -1107,6 +1238,7 @@
       "GoldStar-3DO-Console.jpg"
     ],
     "Sanyo TRY 3DO": [
+      "3DO-TRY-Console-FR.jpg",
       "Sanyo 3DO TRY.png",
       "Sanyo TRY 3DO.jpg"
     ],
@@ -1151,6 +1283,7 @@
       "Game Boy Micro.png"
     ],
     "Mega CD Model 1": [
+      "Sega-Genesis-CD-Model-1-Bare.jpg",
       "Sega CD Model 1.png"
     ],
     "Mega CD Model 2": [
@@ -1260,6 +1393,9 @@
       "Commodore PET.jpg"
     ],
     "TRS-80": [
+      "Radio Shack Tandy TRS-80 Model I System.JPG",
+      "Tandy TRS-80 Model I.jpg",
+      "TRS-80 Model I - Rechnermuseum Cropped.jpg",
       "TRS-80 Model I.jpg",
       "TRS-80 Model 1.jpg"
     ],
@@ -1272,6 +1408,7 @@
       "Nintendo GameCube DOL-101.jpg"
     ],
     "Wii U Basic 8 Go": [
+      "Wii U and GamePad.jpg",
       "Wii U white console and GamePad.jpg",
       "Wii U Basic Set.jpg"
     ],
@@ -1289,6 +1426,7 @@
       "PS2-Slim-Console-Set.jpg"
     ],
     "PS2 Slim 90000": [
+      "Sony-PlayStation-2-90001-Console-FR.jpg",
       "PlayStation 2 SCPH-90000.jpg"
     ],
     "PS5 originale avec lecteur": [
@@ -1296,9 +1434,11 @@
       "PlayStation 5 Disc Edition.jpg"
     ],
     "PS5 originale Digital": [
+      "PS5DigitalEdition.png",
       "PlayStation 5 Digital Edition.jpg"
     ],
     "PS5 Slim avec lecteur": [
+      "Playstation 5 modèle slim (édition standard avec lecteur de disque amovible.png",
       "PlayStation 5 Slim.jpg",
       "PS5 Slim Disc Edition.jpg"
     ],
@@ -1306,13 +1446,16 @@
       "PlayStation 5 Slim Digital Edition.jpg"
     ],
     "PS5 Pro": [
+      "PlayStation 5 Pro no disc drive.jpg",
       "PlayStation 5 Pro.jpg"
     ],
     "PSP Street": [
+      "PSP E-1000 ice white.jpg",
       "PSP-E1000.jpg",
       "PSP Street.jpg"
     ],
     "Mega Drive Model 2": [
+      "SegaMegadrive2.jpg",
       "Sega-Mega-Drive-II-Console-Set.jpg",
       "Sega Mega Drive 2.jpg"
     ],
@@ -1337,6 +1480,7 @@
       "INTV System III.jpg"
     ],
     "ZX Spectrum 16K / 48K": [
+      "ZXSpectrum48k.jpg",
       "ZX Spectrum 48k.jpg",
       "ZX-Spectrum-48K.jpg"
     ],
@@ -1344,10 +1488,13 @@
       "ZX Spectrum Plus.jpg"
     ],
     "ZX Spectrum 128": [
+      "ZX Spectrum128K.jpg",
       "ZX Spectrum 128.jpg",
       "ZX Spectrum 128K.jpg"
     ],
     "ZX Spectrum +2": [
+      "ZX Spectrum Plus2 (retouched).jpg",
+      "Sinclair ZX Spectrum +2 (54854019308).jpg",
       "ZX Spectrum +2.jpg",
       "ZX Spectrum Plus 2.jpg"
     ],
@@ -1360,6 +1507,8 @@
       "Amstrad CPC464.jpg"
     ],
     "Amstrad CPC 664": [
+      "Amstrad CPC 664 with colour monitor.jpg",
+      "CPC 664 (I198510).jpg",
       "Amstrad CPC 664.jpg",
       "Amstrad CPC664.jpg"
     ],
@@ -1382,6 +1531,8 @@
       "Amiga 500.jpg"
     ],
     "Amiga 500 Plus": [
+      "Commodore Amiga 500+.jpg",
+      "Amiga 500 plus.JPG",
       "Amiga 500 Plus.jpg",
       "Amiga 500+.jpg"
     ],
@@ -1410,6 +1561,7 @@
       "Neo-Geo-AES-Controller-FL.jpg"
     ],
     "Super Multitap": [
+      "Super Nintendo MultiTap.jpg",
       "SNES-Super-Multitap.jpg"
     ],
     "Game Boy Battery Pack": [
@@ -1419,19 +1571,26 @@
       "Wii U GameCube Controller Adapter.jpg"
     ],
     "Game Gear TV Tuner": [
+      "Sega-Game-Gear-wTv-Tuner.jpg",
       "Sega-Game-Gear-TV-Tuner.jpg"
     ],
     "Dreamcast VGA Box": [
       "Sega-Dreamcast-VGA-Box.jpg"
     ],
     "Manette PlayStation originale": [
+      "PSX-Original-Controller.jpg",
+      "PSX-Original-Controller.png",
       "PSX-Controller.jpg",
       "PSX-Controller-FL.jpg"
     ],
     "PlayStation Dual Analog Controller": [
+      "PS1 Dual Analog.jpg",
+      "PlayStation Dual Analog.png",
       "PlayStation-Dual-Analog-Controller.jpg"
     ],
     "PlayStation 2 Network Adapter": [
+      "Sony-PlayStation-2-Network-Adaptor-Front.jpg",
+      "PS2 NetworkAdapter.jpg",
       "PS2-Network-Adaptor.jpg",
       "Sony-PlayStation-2-Network-Adaptor.jpg"
     ],
@@ -1470,6 +1629,24 @@
     ],
     "Commodore 1351 Mouse": [
       "Commodore 1351 mouse.jpg"
+    ],
+    "PlayStation SCPH-100x": [
+      "PlayStation-SCPH-1000-with-Controller.jpg"
+    ],
+    "PlayStation SCPH-550x": [
+      "Sony-PlayStation-5501-Console-FL.jpg"
+    ],
+    "Xbox 360 Wireless Racing Wheel": [
+      "Xbox360wirelesswheel.jpg"
+    ],
+    "ColecoVision Expansion Module 1": [
+      "ColecoVision-Expansion1-Front.jpg"
+    ],
+    "Dreamcast Maracas": [
+      "Samba de Amigo Maracas (7973416172).jpg"
+    ],
+    "Guitar Hero guitare PS2": [
+      "Guitar-hero-controller-horiz.jpg"
     ]
   },
   "articles": {
@@ -1489,7 +1666,7 @@
     "Wii Classic Controller Pro": "Classic Controller",
     "Ring-Con": "Ring Fit Adventure",
     "SegaScope 3-D Glasses": "SegaScope 3-D Glasses",
-    "Game Gear TV Tuner": "Game Gear TV Tuner",
+    "Game Gear TV Tuner": "Game Gear",
     "PlayStation Dual Analog Controller": "Dual Analog Controller",
     "PlayStation Mouse": "PlayStation Mouse",
     "PlayStation Analog Joystick": "PlayStation Analog Joystick",
@@ -1502,7 +1679,17 @@
     "ColecoVision Roller Controller": "ColecoVision Roller Controller",
     "Intellivision Entertainment Computer System": "Entertainment Computer System",
     "Vectrex 3-D Imager": "Vectrex 3-D Imager",
-    "Commodore 1351 Mouse": "Commodore 1351"
+    "Commodore 1351 Mouse": "Commodore 1351",
+    "PSP Street": "PlayStation Portable",
+    "TRS-80": "TRS-80",
+    "Amiga 500 Plus": "Amiga 500 Plus",
+    "Amstrad CPC 664": "Amstrad CPC",
+    "Sufami Turbo": "Sufami Turbo",
+    "Super Multitap": "Multitap",
+    "Wii LAN Adapter": "Wii accessories",
+    "Dreamcast VGA Box": "Dreamcast VGA",
+    "Xbox 360 Wireless Racing Wheel": "Xbox 360 Wireless Racing Wheel",
+    "ColecoVision Expansion Module 1": "ColecoVision"
   },
   "categories": {
     "Manette NES": [
@@ -1570,6 +1757,48 @@
     ],
     "Manette Amiga CD32": [
       "Amiga CD32 controllers"
+    ],
+    "TRS-80": [
+      "TRS-80 Model I"
+    ],
+    "PS5 originale Digital": [
+      "PlayStation 5 Digital Edition"
+    ],
+    "PS5 Pro": [
+      "PlayStation 5 Pro"
+    ],
+    "PSP Street": [
+      "PlayStation Portable Street"
+    ],
+    "Amiga 500 Plus": [
+      "Amiga 500 Plus"
+    ],
+    "Amstrad CPC 664": [
+      "Amstrad CPC 664"
+    ],
+    "PS4 originale": [
+      "PlayStation 4 (original)"
+    ],
+    "PS4 Slim": [
+      "PlayStation 4 Slim"
+    ],
+    "ZX Spectrum +2": [
+      "Sinclair ZX Spectrum +2"
+    ],
+    "Sanyo TRY 3DO": [
+      "Sanyo IMP-21J TRY 3DO Interactive Multiplayer"
+    ],
+    "PlayStation Dual Analog Controller": [
+      "Dual Analog Controller"
+    ],
+    "Manette PlayStation originale": [
+      "PlayStation Controller"
+    ],
+    "Super Multitap": [
+      "SNES Multitap"
+    ],
+    "Mega CD Model 1": [
+      "Sega CD (1st generation)"
     ]
   },
   "shared_chassis": {

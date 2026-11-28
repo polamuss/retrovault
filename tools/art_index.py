@@ -288,7 +288,7 @@ def search_missing_hardware(platforms, images, free_license, config):
         key=p['name']
         previous=cached.get(key,{})
         is_acc=p.get('category')=='accessoire'
-        if previous.get('files') or (previous.get('schema')==5 and now-previous.get('at',0)<7*86400):
+        if previous.get('schema')==6 and (previous.get('files') or now-previous.get('at',0)<7*86400):
             stats['commons_search_cache_hits']+=1
             found=previous.get('files',[])
         else:
@@ -309,11 +309,11 @@ def search_missing_hardware(platforms, images, free_license, config):
             else:
                 q=candidates[0]
                 if brand and not contains(q,norm(brand)): q=brand+' '+q
-                queries=[q+' console']
+                queries=list(dict.fromkeys([q, q+' console',*candidates[:3]]))[:4]
             found=[]
             ranked=[]
             try:
-                if is_acc:
+                if is_acc or key in config.get('articles',{}) or key in config.get('categories',{}):
                     article=config.get('articles',{}).get(key)
                     if article:
                         q={'action':'query','format':'json','formatversion':'2','redirects':'1','prop':'pageimages','piprop':'name','pilicense':'free','titles':article,'maxlag':'5'}
@@ -341,10 +341,10 @@ def search_missing_hardware(platforms, images, free_license, config):
                     if 'error' in payload: raise ValueError(str(payload['error']))
                     ranked.extend(r for row in payload.get('query',{}).get('pages',[]) if (r:=rank(row,p)))
                     stats['commons_search_requests']+=1
-                    time.sleep(1.2)
+                    time.sleep(2.5)
                     if ranked: break
-                found=list(dict.fromkeys(file for score,file in sorted(ranked,reverse=True)))[:4]
-                cached[key]={'at':now,'files':found,'schema':5}
+                found=list(dict.fromkeys([*(file for score,file in sorted(ranked,reverse=True)),*previous.get('files',[])]))[:8]
+                cached[key]={'at':now,'files':found,'schema':6}
             except Exception as e:
                 print('Commons search:',key,str(e))
                 if getattr(e,'code',None) in (429,503) or 'maxlag' in str(e).lower(): break

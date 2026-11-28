@@ -46,7 +46,7 @@ def score(title,p,config,owners):
     # Reject a different accessory whose more specific name appears in the same title.
     for other,keys in owners.items():
         if len(other)>len(best) and p['name'] not in keys and exact(t,other): return 0
-    if len(best.split())<2 and best not in ('pocketstation','intellivoice','jogcon','negcon','turbotap','wavebird','wiimote','satellaview'): return 0
+    if len(best.split())<2 and best not in ('pocketstation','intellivoice','jogcon','negcon','turbotap','wavebird','wiimote','satellaview','wondergate'): return 0
     return len(best)*4+5*bool(re.search(r'\b(?:front|controller|adapter|accessory|joystick|camera|cable)\b',t))
 
 def read_cache(path,default):
@@ -110,7 +110,7 @@ def vanamo(platforms,config,owners):
     return result
 
 def openverse(platforms,config,owners):
-    file=CACHE/'openverse.json'
+    file=CACHE/'openverse-v2.json'
     cached=read_cache(file,{})
     results={}
     requests=0
@@ -124,7 +124,7 @@ def openverse(platforms,config,owners):
         aliases=names(p,config)
         if not aliases: continue
         # Search the shortest sufficiently distinctive documented name to avoid overlong queries.
-        query=next((x for x in reversed(aliases) if len(x)>=8 and len(x.split())>=2),aliases[0])
+        query=next((x for x in aliases if len(x)>=8 and len(x.split())>=2 and x!=normalize(name)),aliases[0])
         try:
             q=api(OPENVERSE,{'q':query,'license':'by,by-sa,cc0,pdm','source':'flickr,wikimedia','page_size':'20','mature':'false'})
             requests+=1
