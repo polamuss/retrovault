@@ -2,6 +2,7 @@
 import hashlib, json, os, re, time, urllib.request
 from collections import defaultdict
 from pathlib import Path
+from image_keys import alternate_index, alternate_hits
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'.rv-image-cache'/'gametdb'
 SYSTEMS={
@@ -61,20 +62,24 @@ def index_gametdb(out,merged,base_title,write_json,alias_maps=None):
         pool=defaultdict(list)
         aliases={**alias_maps.get(root,{}),**alias_maps.get(system,{})}
         alias_pool=defaultdict(list)
+        source_names=[]
         for id,title in loaded[db]:
             if db=='wiitdb':
                 if root.endswith('GameCube') and not id.startswith(('G','D','P')): continue
                 if root.endswith('Wii') and (id.startswith(('G','D','P')) or len(id)!=6): continue
             if db=='ps3tdb' and not re.fullmatch(r'[BN][A-Z]{3}\d{5}',id): continue
             if db=='dstdb' and len(id)!=4: continue
+            source_names.append((title,id))
             key=base_title(title)
             if key:
                 pool[key].append(id)
                 alias_pool[aliases.get(key,key)].append(id)
+        fallback=alternate_index(source_names,base_title)
         index={}
         for title in sorted(names):
             key=base_title(title)
             ids=pool.get(key,[]) or alias_pool.get(aliases.get(key,key),[])
+            if not ids: ids=alternate_hits(fallback,title,base_title)
             if not ids: continue
             # Prefer the same region, then other documented editions of the exact normalized title.
             wanted='FR' if '(France' in title else 'EN' if '(Europe' in title else 'US' if '(USA' in title else 'JA' if '(Japan' in title else 'EN'

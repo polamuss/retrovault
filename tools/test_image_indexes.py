@@ -7,8 +7,18 @@ from collections import defaultdict
 import art_index as art
 import launchbox_index as lb
 from build import base_title, norm, write_json
+from image_keys import alternate_index, alternate_hits, image_key
 
 class ImageIndexesTests(unittest.TestCase):
+    def test_image_only_alternates(self):
+        rows=[('Example Game II','cover'),('Other Game','other')]
+        idx=alternate_index(rows,base_title)
+        self.assertEqual(alternate_hits(idx,'Example Game 2 (1991)(Publisher)',base_title),['cover'])
+        self.assertEqual(alternate_hits(idx,'Example Game 3',base_title),[])
+        idx=alternate_index([('Example Game II','one'),('Example Game 2','two')],base_title)
+        self.assertEqual(alternate_hits(idx,'Example Game II',base_title),[])
+        self.assertEqual(image_key('Arcade Example (US set 2)',base_title,True),base_title('Arcade Example'))
+
     def test_libretro_platform_alias_and_title_alias(self):
         names={'Named_Boxarts':['Known Alternate'],'Named_Titles':[],'Named_Snaps':[]}
         system='Microsoft - XBOX'

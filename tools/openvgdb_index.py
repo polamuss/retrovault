@@ -2,6 +2,7 @@
 import hashlib, json, re, sqlite3, tempfile, urllib.request, urllib.parse, zipfile
 from collections import defaultdict, Counter
 from pathlib import Path
+from image_keys import alternate_index, alternate_hits, arcade_system
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/'.rv-image-cache'/'openvgdb-v29.json'
 URL='https://github.com/OpenVGDB/OpenVGDB/releases/download/v29.0/openvgdb.zip'
@@ -126,10 +127,13 @@ def index_openvgdb(out,merged,base_title,write_json,alias_maps=None):
     targets.update({system_key(a):s for a,s in ALIASES.items() if s in merged})
     pools=defaultdict(lambda:defaultdict(set))
     unknown=set()
+    source_names=defaultdict(list)
     for system,title,filename,url in rows:
         sys=targets.get(system_key(system))
         if not sys:
             unknown.add(system);continue
+        source_names[sys].append((title,url))
+        if filename: source_names[sys].append((filename,url))
         for key in {base_title(title),base_title(filename)}-{''}:
             pools[sys][key].add(url)
     stats['openvgdb_unmapped']=sorted(unknown)
@@ -138,6 +142,7 @@ def index_openvgdb(out,merged,base_title,write_json,alias_maps=None):
         pool=pools.get(system) or pools.get(root)
         if not pool: continue
         index={}
+        fallback=alternate_index(source_names.get(system) or source_names.get(root,[]),base_title,arcade_system(root))
         aliases={**alias_maps.get(root,{}),**alias_maps.get(system,{})}
         alias_pool=defaultdict(set)
         for key,urls in pool.items(): alias_pool[aliases.get(key,key)].update(urls)
@@ -148,7 +153,8 @@ def index_openvgdb(out,merged,base_title,write_json,alias_maps=None):
                 stripped=re.sub(r'\s*\((?:19\d{2}|20\d{2})(?:\s*[-,]\s*[^)]*)?\)(?:\s*\([^)]*\))*\s*$','',title)
                 k=base_title(stripped)
                 if stripped!=title and len(k)>=5: hits=pool.get(k,set()) or alias_pool.get(aliases.get(k,k),set())
-            if hits: index[title]=sorted(hits)[:3]
+            if not hits: hits=alternate_hits(fallback,title,base_title,arcade_system(root))
+            if hits: index[title]=sorted(set(hits))[:3]
         if index:
             path='data/openvgdb/'+hashlib.sha256(system.encode()).hexdigest()[:16]+'.json'
             write_json(out/path,index)

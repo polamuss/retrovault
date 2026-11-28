@@ -14,6 +14,7 @@ from collections import defaultdict, Counter, deque
 from pathlib import Path
 from build import base_title, extract_array, norm
 from launchbox_index import ALIASES as LB_ALIASES
+from image_keys import image_key
 
 API='https://www.steamgriddb.com/api/v2/'
 CACHE=Path('.rv-image-cache/steamgriddb-links-v1.json')
@@ -44,7 +45,7 @@ def public_image(url):
         if u.scheme!='https' or u.netloc not in HOSTS or u.query or u.fragment or not re.fullmatch(r'/grid/[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp)',u.path,re.I): return None
         return url
     except ValueError: return None
-def api(path,key):
+def api_once(path,key):
     global API_CALLS, API_STOP_REASON
     if (MAX_REQUESTS is not None and API_CALLS>=MAX_REQUESTS) or time.monotonic()>=DEADLINE:
         API_STOP_REASON='budget';raise StopLookup()
@@ -69,6 +70,20 @@ def api(path,key):
     except (OSError,ValueError):
         API_STOP_REASON='network_or_response_error'
         raise StopLookup() from None
+def api(path,key):
+    global API_STOP_REASON
+    for attempt in range(3):
+        try:
+            return api_once(path,key)
+        except StopLookup:
+            # Never retry rate limits, credentials or other permanent HTTP failures.
+            if API_STOP_REASON not in ('network_or_response_error','http_502','http_503','http_504') or attempt==2:
+                raise
+            delay=5*(2**attempt)
+            if time.monotonic()+delay>=DEADLINE: raise
+            time.sleep(delay)
+            API_STOP_REASON=''
+
 def clean_title(title):
     # Strip only annotations already recognized by the catalogue normalizer.
     original=base_title(title)
@@ -313,6 +328,9 @@ def main():
     report['game_editions_with_image_reference']+=editions
     report['game_editions_without_image_reference']-=editions
     report['game_title_groups_with_image_reference']+=groups_added
+    report['game_image_reference_percent']=round(100*report['game_editions_with_image_reference']/max(1,report['editions']),2)
+    report['game_title_group_image_reference_percent']=round(100*report['game_title_groups_with_image_reference']/max(1,report['game_title_groups']),2)
+    print('SteamGridDB couverture finale: '+json.dumps({k:report[k] for k in ('editions','game_editions_with_image_reference','game_editions_without_image_reference','game_title_groups_with_image_reference','game_image_reference_percent','steamgriddb_additional_editions','steamgriddb_additional_groups')}),flush=True)
     for _ in range(3):
         report['site_bytes']=sum(p.stat().st_size for p in out.rglob('*') if p.is_file())
         index['report']=report

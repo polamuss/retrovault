@@ -2,6 +2,7 @@
 import collections, gzip, hashlib, json, os, re, time, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from image_keys import alternate_index, alternate_hits, arcade_system
 
 ROOT=Path(__file__).resolve().parents[1]
 EXPECTED='a224502ef1be29494cb7c3705788c4731a9558a74dec8fdc81096a95c60dc8a5'
@@ -158,6 +159,7 @@ def apply_index(out,merged,platforms,base_title,norm,write_json,is_rom_hack,imag
                 write_json(out/path,alias_map)
                 groups[system]=path
             report['launchbox_aliases_grouped']+=len(alias_map)
+        fallback=alternate_index(((title,(title,media)) for hits in exact.values() for title,media in hits),base_title,arcade_system(system)) if images_only else {}
         index={}
         for title in sorted(merged[system]):
             hits=exact.get(base_title(title),[])
@@ -165,6 +167,8 @@ def apply_index(out,merged,platforms,base_title,norm,write_json,is_rom_hack,imag
                 stripped=re.sub(r'\s*\((?:19\d{2}|20\d{2})(?:\s*[-,]\s*[^)]*)?\)(?:\s*\([^)]*\))*\s*$','',title)
                 if stripped!=title and len(base_title(stripped))>=5:
                     hits=exact.get(base_title(stripped),[])
+            if images_only and not hits:
+                hits=alternate_hits(fallback,title,base_title,arcade_system(system))
             if not hits: continue
             # Ambiguous alternate-name matches are not silently merged.
             canonical=[h for h in hits if base_title(h[0])==base_title(title)]

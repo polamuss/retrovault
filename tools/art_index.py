@@ -11,6 +11,7 @@ import urllib.request
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
+from image_keys import alternate_index, alternate_hits, arcade_system
 
 UA='RetroVault index builder (https://github.com/polamuss/retrovault)'
 ROOT=Path(__file__).resolve().parents[1]
@@ -123,6 +124,8 @@ def index_games(out,merged,base_title,write_json,alias_maps=None):
                     groups[base].append((priority,name))
                     alias_groups[group_key(name)].append((priority,name))
                     relaxed[punctuation_key(name)].append((priority,name))
+        arcade=arcade_system(root)
+        fallback=alternate_index(((name,(priority,name)) for priority,kind in enumerate(KINDS) for name in names[kind]),base_title,arcade)
         matches={}
         counts=[0,0,0]
         for title in sorted(merged[system]):
@@ -137,6 +140,8 @@ def index_games(out,merged,base_title,write_json,alias_maps=None):
                     # Reject collisions between distinct normalized titles.
                     if len({base_title(n) for _,n in candidates})==1:
                         pool=candidates
+                if not pool:
+                    pool=alternate_hits(fallback,title,base_title,arcade)
                 if not pool and hit is None: continue
                 if hit is not None: pool=[hit,*pool]
                 # Same normalized title, not an unrelated search result.
