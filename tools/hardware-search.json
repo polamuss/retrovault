@@ -152,7 +152,8 @@
     ],
     "Mega CD Model 1": [
       "Mega CD Model 1",
-      "Sega CD Model 1"
+      "Sega CD Model 1",
+      "Sega CD first model"
     ],
     "Mega CD Model 2": [
       "Mega CD Model 2",
@@ -164,11 +165,15 @@
     ],
     "Manette Mega Drive 3 boutons": [
       "Mega Drive 3 button controller",
-      "Genesis 3 button controller"
+      "Genesis 3 button controller",
+      "Sega Genesis 3But Cont",
+      "Genesis three button controller"
     ],
     "Manette Mega Drive 6 boutons": [
       "Mega Drive 6 button controller",
-      "Genesis 6 button controller"
+      "Genesis 6 button controller",
+      "Sega Genesis 6But Cont",
+      "Genesis six button controller"
     ],
     "Nintendo 64 Expansion Pak": [
       "N64 Expansion Pak",
@@ -209,7 +214,9 @@
     ],
     "Nintendo Switch Joy-Con": [
       "Switch Joy-Con",
-      "Nintendo Joy-Con"
+      "Nintendo Joy-Con",
+      "Joy-Con controllers",
+      "Joy Con pair"
     ],
     "Dock Nintendo Switch": [
       "Nintendo Switch Dock",
@@ -386,6 +393,298 @@
     "Atari CX53 Trak-Ball": [
       "Atari CX53 Trackball",
       "Atari CX53 Trak Ball"
+    ],
+    "PC Engine CD": [
+      "PC Engine CD-ROM2",
+      "PC Engine CD ROM2",
+      "TurboGrafx CD"
+    ],
+    "Sufami Turbo": [
+      "Sufami Turbo",
+      "SuFami Turbo"
+    ],
+    "Super Game Boy 2": [
+      "Super Game Boy 2",
+      "Super Gameboy 2",
+      "SGB2"
+    ],
+    "PlayStation VR": [
+      "PlayStation VR headset",
+      "PS VR headset",
+      "PSVR headset"
+    ],
+    "Atari CX40 Joystick": [
+      "Atari CX40",
+      "Atari 2600 joystick"
+    ],
+    "Atari Paddle Controller": [
+      "Atari 2600 paddle",
+      "Atari CX30"
+    ],
+    "Neo Geo AES Arcade Stick": [
+      "Neo Geo AES joystick",
+      "Neo Geo arcade stick"
+    ],
+    "PC Engine TurboTap": [
+      "TurboTap",
+      "TurboGrafx 16 TurboTap",
+      "PC Engine multitap"
+    ],
+    "NES RF Switch": [
+      "Nintendo NES RF switch",
+      "NES RF adapter"
+    ],
+    "Arkanoid Vaus Controller (NES)": [
+      "NES Arkanoid Vaus",
+      "Taito Vaus controller"
+    ],
+    "U-Force": [
+      "NES U Force",
+      "Broderbund U Force"
+    ],
+    "Super NES Score Master": [
+      "SNES Score Master",
+      "Super Nintendo Score Master"
+    ],
+    "Super Multitap": [
+      "SNES Super Multitap",
+      "Hudson Super Multitap"
+    ],
+    "Nintendo 64 VRU": [
+      "Nintendo 64 Voice Recognition Unit",
+      "N64 VRU"
+    ],
+    "Nintendo 64 microphone VRU": [
+      "Nintendo 64 VRU microphone",
+      "N64 microphone"
+    ],
+    "Nintendo 64 Mouse": [
+      "N64 mouse",
+      "Nintendo 64 mouse"
+    ],
+    "GameCube Digital AV Component Cable": [
+      "GameCube component cable",
+      "DOL-010"
+    ],
+    "Game Boy Four Player Adapter": [
+      "Game Boy 4 player adapter",
+      "Game Boy four player adapter",
+      "DMG-07"
+    ],
+    "Game Boy Battery Pack": [
+      "Game Boy rechargeable battery pack",
+      "DMG-03"
+    ],
+    "Nintendo e-Reader": [
+      "Nintendo e Reader",
+      "Game Boy Advance e Reader"
+    ],
+    "Nintendo DS Rumble Pak": [
+      "DS Rumble Pak"
+    ],
+    "Nintendo DS Headset": [
+      "DS headset",
+      "Nintendo DS microphone headset"
+    ],
+    "Guitar Hero Guitar Grip": [
+      "Guitar Hero DS Guitar Grip",
+      "Guitar Hero On Tour Guitar Grip"
+    ],
+    "Circle Pad Pro XL": [
+      "3DS XL Circle Pad Pro"
+    ],
+    "Wii LAN Adapter": [
+      "Wii LAN adapter",
+      "RVL-015"
+    ],
+    "Wii Component AV Cable": [
+      "Wii component cable",
+      "RVL-011"
+    ],
+    "GameCube Controller Adapter for Wii U": [
+      "Wii U GameCube Controller Adapter",
+      "WUP-028"
+    ],
+    "Wii U GamePad Charging Cradle": [
+      "Wii U charging cradle",
+      "Wii U GamePad cradle"
+    ],
+    "Wii U GamePad Stand": [
+      "Wii U GamePad stand"
+    ],
+    "Joy-Con Grip": [
+      "Joy Con grip",
+      "Joy-Con controller grip"
+    ],
+    "Ring-Con": [
+      "Ring Con",
+      "Ring Fit Adventure Ring Con"
+    ],
+    "SegaScope 3-D Glasses": [
+      "Sega 3D glasses",
+      "Sega Master System 3D glasses",
+      "SegaScope glasses"
+    ],
+    "Sega Team Player": [
+      "Sega Genesis Team Player",
+      "Mega Drive Team Player"
+    ],
+    "Game Gear Gear-to-Gear Cable": [
+      "Game Gear link cable",
+      "Gear to Gear cable"
+    ],
+    "Game Gear Super Wide Gear": [
+      "Game Gear wide gear",
+      "Super Wide Gear"
+    ],
+    "Sega Saturn Arcade Racer": [
+      "Saturn racing wheel",
+      "Saturn Arcade Racer"
+    ],
+    "Sega Saturn Virtua Stick": [
+      "Saturn Virtua Stick"
+    ],
+    "Sega Saturn Backup Memory Cartridge": [
+      "Saturn backup memory cartridge",
+      "Saturn backup RAM cartridge"
+    ],
+    "Sega Saturn RAM Cartridge 1 MB": [
+      "Saturn 1MB RAM cartridge",
+      "Saturn 1 MB RAM cartridge"
+    ],
+    "Sega Saturn RAM Cartridge 4 MB": [
+      "Saturn 4MB RAM cartridge",
+      "Saturn 4 MB RAM cartridge"
+    ],
+    "Sega Saturn Video CD Card": [
+      "Saturn Video CD card",
+      "Saturn VCD card"
+    ],
+    "Dreamcast Maracas": [
+      "Dreamcast Samba de Amigo maracas",
+      "Sega Dreamcast maracas"
+    ],
+    "Dreamcast Racing Controller": [
+      "Dreamcast racing wheel",
+      "Dreamcast steering wheel"
+    ],
+    "PlayStation Dual Analog Controller": [
+      "PS1 Dual Analog Controller",
+      "SCPH-1180",
+      "SCPH-1150"
+    ],
+    "PlayStation Mouse": [
+      "PS1 mouse",
+      "PSX mouse",
+      "SCPH-1090"
+    ],
+    "PlayStation Analog Joystick": [
+      "PS1 analog joystick",
+      "PlayStation analog joystick",
+      "SCPH-1110"
+    ],
+    "PlayStation 2 Multitap Fat": [
+      "PS2 multitap SCPH-10090",
+      "SCPH-10090"
+    ],
+    "PlayStation 2 Multitap Slim": [
+      "PS2 multitap SCPH-70120",
+      "SCPH-70120"
+    ],
+    "SingStar microphones": [
+      "SingStar microphone",
+      "SingStar microphones"
+    ],
+    "PlayStation Move Navigation Controller": [
+      "PS Move navigation controller",
+      "PlayStation navigation controller"
+    ],
+    "Xbox DVD Playback Kit": [
+      "Xbox DVD remote kit",
+      "Xbox DVD playback kit"
+    ],
+    "Xbox 360 Live Vision Camera": [
+      "Xbox Live Vision",
+      "Xbox 360 Vision camera"
+    ],
+    "Xbox 360 Play & Charge Kit": [
+      "Xbox 360 Play and Charge Kit",
+      "Xbox 360 Play Charge"
+    ],
+    "Xbox 360 Chatpad": [
+      "Xbox 360 chatpad",
+      "Xbox 360 messenger kit"
+    ],
+    "Atari CX50 Keyboard Controllers": [
+      "Atari CX50",
+      "Atari keyboard controllers"
+    ],
+    "Atari ProLine Joystick": [
+      "Atari 7800 ProLine controller",
+      "Atari ProLine controller"
+    ],
+    "Atari Jaguar ProController": [
+      "Jaguar Pro Controller",
+      "Atari Jaguar ProController"
+    ],
+    "Atari Lynx ComLynx Cable": [
+      "ComLynx cable",
+      "Atari Lynx link cable"
+    ],
+    "ColecoVision Expansion Module 1": [
+      "ColecoVision expansion module 1",
+      "Coleco expansion module 1"
+    ],
+    "ColecoVision Expansion Module 2": [
+      "ColecoVision expansion module 2",
+      "Coleco expansion module 2"
+    ],
+    "Intellivision Entertainment Computer System": [
+      "Intellivision ECS",
+      "Mattel ECS"
+    ],
+    "Intellivision Music Synthesizer": [
+      "Intellivision music keyboard",
+      "Mattel music synthesizer"
+    ],
+    "Vectrex 3-D Imager": [
+      "Vectrex 3D imager"
+    ],
+    "Neo Geo AES Memory Card": [
+      "Neo Geo memory card",
+      "Neo Geo AES memory card"
+    ],
+    "PC Engine Avenue Pad 3": [
+      "Avenue Pad 3",
+      "NEC Avenue Pad 3"
+    ],
+    "PC Engine Avenue Pad 6": [
+      "Avenue Pad 6",
+      "NEC Avenue Pad 6"
+    ],
+    "PC Engine Arcade Card Pro": [
+      "Arcade Card Pro",
+      "NEC Arcade Card Pro"
+    ],
+    "PC Engine Arcade Card Duo": [
+      "Arcade Card Duo",
+      "NEC Arcade Card Duo"
+    ],
+    "PC Engine Super System Card": [
+      "Super System Card",
+      "PC Engine Super CD ROM System Card"
+    ],
+    "TurboGrafx TurboBooster": [
+      "TurboBooster",
+      "TurboGrafx 16 TurboBooster"
+    ],
+    "Philips CD-i Digital Video Cartridge": [
+      "CD-i digital video cartridge",
+      "CDi DVC"
+    ],
+    "Philips CD-i Roller Controller": [
+      "CD-i roller controller",
+      "CDi trackball"
     ]
   },
   "files": {
@@ -480,6 +779,8 @@
       "Xbox One X.png"
     ],
     "Manette NES": [
+      "Nintendo-Entertainment-System-NES-Controller-FL.jpg",
+      "Nintendo-Entertainment-System-NES-Controller-FR.jpg",
       "NES-Controller-FL.jpg",
       "NES-Controller-FL.png"
     ],
@@ -492,6 +793,7 @@
       "N64-Controller-Gray.png"
     ],
     "Manette GameCube": [
+      "Gamecube-controller.jpg",
       "GameCube-controller.jpg",
       "GameCube-Controller-FL.jpg"
     ],
@@ -761,6 +1063,141 @@
     ],
     "Carte mémoire GameCube": [
       "Nintendo GameCube memory card.png"
+    ],
+    "Manette Mega Drive 3 boutons": [
+      "Sega-Genesis-3But-Cont.jpg"
+    ],
+    "Manette Mega Drive 6 boutons": [
+      "Sega-Genesis-6But-Cont.jpg"
+    ],
+    "Xbox Duke": [
+      "Xbox-Duke-Controller.jpg",
+      "Xbox-Controller-Duke-FR.jpg"
+    ],
+    "NES Advantage": [
+      "Nintendo-NES-Advantage-Controller.jpg"
+    ],
+    "Wii Sensor Bar": [
+      "Nintendo Wii Sensor Bar.jpg"
+    ],
+    "Wii Balance Board": [
+      "Wii Balance Board.JPG",
+      "Wii Balance Board.png"
+    ],
+    "Power Glove": [
+      "NES-Power-Glove.jpg"
+    ],
+    "Souris Super NES (SNES Mouse)": [
+      "SNES mouse.jpg"
+    ],
+    "PlayStation Move": [
+      "Sony-PlayStation-Move-Controller.png"
+    ],
+    "Manette Amiga CD32": [
+      "Amiga-CD32-Controller-L.jpg"
+    ],
+    "Sega Mega Drive Arcade Power Stick": [
+      "Sega-Genesis-Arcade-Stick.jpg"
+    ]
+  },
+  "articles": {
+    "Wii Balance Board": "Wii Balance Board",
+    "Nintendo Switch Joy-Con": "Joy-Con",
+    "PlayStation EyeToy": "EyeToy",
+    "PlayStation Move": "PlayStation Move",
+    "PlayStation VR": "PlayStation VR",
+    "Xbox Duke": "Xbox controller",
+    "NES Advantage": "NES Advantage",
+    "NES Max": "NES Max",
+    "Power Glove": "Power Glove",
+    "U-Force": "U-Force",
+    "Souris Super NES (SNES Mouse)": "Super NES Mouse",
+    "Nintendo e-Reader": "Nintendo e-Reader",
+    "Guitar Hero Guitar Grip": "Guitar Hero: On Tour",
+    "Wii Classic Controller Pro": "Classic Controller",
+    "Ring-Con": "Ring Fit Adventure",
+    "SegaScope 3-D Glasses": "SegaScope 3-D Glasses",
+    "Game Gear TV Tuner": "Game Gear TV Tuner",
+    "PlayStation Dual Analog Controller": "Dual Analog Controller",
+    "PlayStation Mouse": "PlayStation Mouse",
+    "PlayStation Analog Joystick": "PlayStation Analog Joystick",
+    "PlayStation Sixaxis": "Sixaxis",
+    "PlayStation Eye": "PlayStation Eye",
+    "PlayStation Camera PS4": "PlayStation Camera",
+    "Xbox 360 Live Vision Camera": "Xbox Live Vision",
+    "Xbox 360 HD DVD Player": "Xbox 360 HD DVD Player",
+    "Xbox Adaptive Controller": "Xbox Adaptive Controller",
+    "ColecoVision Roller Controller": "ColecoVision Roller Controller",
+    "Intellivision Entertainment Computer System": "Entertainment Computer System",
+    "Vectrex 3-D Imager": "Vectrex 3-D Imager",
+    "Commodore 1351 Mouse": "Commodore 1351"
+  },
+  "categories": {
+    "Manette NES": [
+      "NES controllers"
+    ],
+    "Manette GameCube": [
+      "GameCube controllers"
+    ],
+    "NES Max": [
+      "NES Max"
+    ],
+    "NES Advantage": [
+      "NES Advantage"
+    ],
+    "Power Glove": [
+      "Power Glove"
+    ],
+    "Wii Balance Board": [
+      "Wii Balance Board"
+    ],
+    "Wii Sensor Bar": [
+      "Wii Sensor Bars"
+    ],
+    "Nintendo Switch Joy-Con": [
+      "Joy-Con"
+    ],
+    "PlayStation EyeToy": [
+      "EyeToy"
+    ],
+    "PlayStation Move": [
+      "PlayStation Move"
+    ],
+    "PlayStation VR": [
+      "PlayStation VR"
+    ],
+    "Xbox Duke": [
+      "Xbox controllers"
+    ],
+    "Manette Virtual Boy": [
+      "Virtual Boy controllers"
+    ],
+    "Souris Super NES (SNES Mouse)": [
+      "Super NES Mouse"
+    ],
+    "Super Game Boy 2": [
+      "Super Game Boy"
+    ],
+    "PlayStation Sixaxis": [
+      "Sixaxis"
+    ],
+    "PlayStation Eye": [
+      "PlayStation Eye"
+    ],
+    "Xbox Adaptive Controller": [
+      "Xbox Adaptive Controller"
+    ],
+    "Sega Saturn Control Pad": [
+      "Sega Saturn controllers"
+    ],
+    "Atari CX40 Joystick": [
+      "Atari CX40 joysticks"
+    ],
+    "Atari Paddle Controller": [
+      "Atari paddles"
+    ],
+    "Manette Amiga CD32": [
+      "Amiga CD32 controllers"
     ]
   }
 }

@@ -254,6 +254,9 @@ def search_missing_hardware(platforms, images, free_license, config):
         if banned.search(t): return None
         a=names(p)
         hits=[n for n in a if contains(t,n)]
+        if not hits and p.get('category')=='accessoire':
+            hits=[n for n in a if len(n)>=12 and len(n.split())>=2 and contains(desc,n) and any(len(w)>=4 and contains(t,w) for w in n.split())]
+        if p.get('category')=='accessoire' and re.search(r'\b(?:box|packaging|manual|circuit|motherboard|disassembled|comparison|collection)\b',t): return None
         if not hits: return None
         brand=norm(p.get('brand','').split(' / ')[0])
         is_acc=p.get('category')=='accessoire'
@@ -285,7 +288,7 @@ def search_missing_hardware(platforms, images, free_license, config):
         key=p['name']
         previous=cached.get(key,{})
         is_acc=p.get('category')=='accessoire'
-        if (not is_acc or previous.get('schema')==3) and (previous.get('files') or now-previous.get('at',0)<7*86400):
+        if (not is_acc or previous.get('schema')==4) and (previous.get('files') or now-previous.get('at',0)<7*86400):
             stats['commons_search_cache_hits']+=1
             found=previous.get('files',[])
         else:
@@ -300,7 +303,9 @@ def search_missing_hardware(platforms, images, free_license, config):
                     q=alias if not brand or contains(alias,norm(brand)) else brand+' '+alias
                     if q not in queries: queries.append(q)
                     if len(queries)>=2: break
-                if len(queries)<2 and candidates[0] not in queries: queries.append(candidates[0])
+                for alias in candidates:
+                    if alias not in queries: queries.append(alias)
+                    if len(queries)>=4: break
             else:
                 q=candidates[0]
                 if brand and not contains(q,norm(brand)): q=brand+' '+q
@@ -308,7 +313,29 @@ def search_missing_hardware(platforms, images, free_license, config):
             found=[]
             ranked=[]
             try:
+                if is_acc:
+                    article=config.get('articles',{}).get(key)
+                    if article:
+                        q={'action':'query','format':'json','formatversion':'2','redirects':'1','prop':'pageimages','piprop':'name','pilicense':'free','titles':article,'maxlag':'5'}
+                        payload=request_json('https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode(q),2*1024*1024)
+                        if 'error' in payload: raise ValueError(str(payload['error']))
+                        photos=[page.get('pageimage') for page in payload.get('query',{}).get('pages',[]) if page.get('pageimage')]
+                        if photos:
+                            q={'action':'query','format':'json','formatversion':'2','prop':'imageinfo','iiprop':'size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|ImageDescription|Categories','titles':'|'.join('File:'+photo for photo in photos),'maxlag':'5'}
+                            payload=request_json('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q),4*1024*1024)
+                            if 'error' in payload: raise ValueError(str(payload['error']))
+                            ranked.extend(r for row in payload.get('query',{}).get('pages',[]) if (r:=rank(row,p)))
+                        time.sleep(1.2)
+                    for category in config.get('categories',{}).get(key,[]):
+                        if ranked: break
+                        q={'action':'query','format':'json','formatversion':'2','generator':'categorymembers','gcmtitle':'Category:'+category,'gcmtype':'file','gcmlimit':'50','prop':'imageinfo','iiprop':'size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|ImageDescription|Categories','maxlag':'5'}
+                        payload=request_json('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(q),4*1024*1024)
+                        if 'error' in payload: raise ValueError(str(payload['error']))
+                        ranked.extend(r for row in payload.get('query',{}).get('pages',[]) if (r:=rank(row,p)))
+                        stats['commons_search_requests']+=1
+                        time.sleep(1.2)
                 for query in queries:
+                    if ranked: break
                     params={'action':'query','format':'json','formatversion':'2','generator':'search','gsrsearch':query,'gsrnamespace':'6','gsrlimit':'30' if is_acc else '18','prop':'imageinfo','iiprop':'size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|ImageDescription|Categories','maxlag':'5'}
                     payload=request_json('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(params),4*1024*1024)
                     if 'error' in payload: raise ValueError(str(payload['error']))
@@ -317,7 +344,7 @@ def search_missing_hardware(platforms, images, free_license, config):
                     time.sleep(1.2)
                     if ranked: break
                 found=list(dict.fromkeys(file for score,file in sorted(ranked,reverse=True)))[:4]
-                cached[key]={'at':now,'files':found,'schema':3}
+                cached[key]={'at':now,'files':found,'schema':4}
             except Exception as e:
                 print('Commons search:',key,str(e))
                 if getattr(e,'code',None) in (429,503) or 'maxlag' in str(e).lower(): break

@@ -203,7 +203,7 @@ def fetch_public_hardware(out, platforms, images):
             else: pending.append(photo)
         for offset in range(0,len(pending),15):
             group=pending[offset:offset+15]
-            params={'action':'query','format':'json','formatversion':'2','redirects':'1','prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiextmetadatafilter':'LicenseShortName|Artist|Copyrighted','titles':'|'.join('File:'+p for p in group),'maxlag':'5'}
+            params={'action':'query','format':'json','formatversion':'2','redirects':'1','prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':'640','iiextmetadatafilter':'LicenseShortName|Artist|Copyrighted','titles':'|'.join('File:'+p for p in group),'maxlag':'5'}
             try:
                 payload=json.loads(request(api+'?'+urllib.parse.urlencode(params),4*1024*1024))
                 if 'error' in payload: raise ValueError(str(payload['error']))
@@ -235,14 +235,14 @@ def fetch_public_hardware(out, platforms, images):
                     if license=='public domain' and meta.get('Copyrighted',{}).get('value','').lower()=='true':
                         stats['commons_skipped']+=1
                         continue
-                    url=info.get('url','')
+                    url=info.get('thumburl') or info.get('url','')
                     source=info.get('descriptionurl','')
                     if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org' or urllib.parse.urlparse(source).hostname!='commons.wikimedia.org':
                         raise ValueError('source non valide')
-                    if info.get('mime') not in ('image/png','image/jpeg','image/webp') or info.get('size',0)>30*1024*1024:
+                    if info.get('mime') not in ('image/png','image/jpeg','image/webp') or (not info.get('thumburl') and info.get('size',0)>30*1024*1024):
                         stats['commons_skipped']+=1
                         continue
-                    if info.get('width',0)*info.get('height',0)>40_000_000:
+                    if not info.get('thumburl') and info.get('width',0)*info.get('height',0)>40_000_000:
                         stats['commons_skipped']+=1
                         continue
                     data=request(url,30*1024*1024)
