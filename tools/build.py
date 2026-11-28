@@ -10,6 +10,7 @@ from launchbox_index import apply_index
 from fixed_photos import build_fixed_photos
 from gametdb_index import index_gametdb
 from openvgdb_index import index_openvgdb
+from accessory_sources import start_discovery, resolve_discovery, publish_external
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://raw.githubusercontent.com/libretro/libretro-database/master/'
 
@@ -267,12 +268,21 @@ def fetch_public_hardware(out, platforms, images):
             time.sleep(1)
         return True
     if process_files():
+        tasks=start_discovery(platforms,dict(images),config)
         files.clear()
         candidates,search_stats=search_missing_hardware(platforms,images,free_license,config)
         stats.update(search_stats)
         for name,photo in candidates: add(photo,name)
         stats['commons_candidates']+=sum(map(len,files.values()))
         process_files()
+        files.clear()
+        common,external,source_stats=resolve_discovery(tasks)
+        stats.update(source_stats)
+        for name,photo in common: add(photo,name)
+        process_files()
+        stats['flickr_accessories_published']=publish_external(out,images,external)
+    else:
+        stats['flickr_accessories_published']=publish_external(out,images,{})
     stats['hardware_with_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) in images for p in platforms if p.get('category')!='logiciel')
     stats['hardware_without_photo']=sum(json.dumps(['hardware',p['name']],ensure_ascii=False,separators=(',',':')) not in images for p in platforms if p.get('category')!='logiciel')
     accessories=[p for p in platforms if p.get('category')=='accessoire']
@@ -289,7 +299,7 @@ def write_image_credits(out,images):
         credit=escape(entry.get('credit',''))
         source=entry.get('source','')
         license=entry.get('license_url','')
-        link=(' <a href="'+escape(source,quote=True)+'">Fichier original</a>') if source.startswith('https://commons.wikimedia.org/') else ''
+        link=(' <a href="'+escape(source,quote=True)+'">Fichier original</a>') if source.startswith(('https://commons.wikimedia.org/','https://www.flickr.com/photos/','https://flickr.com/photos/')) else ''
         terms=(' <a href="'+escape(license,quote=True)+'">Licence</a>') if license.startswith('https://creativecommons.org/') else ''
         rows.append('<li>'+escape(name)+' - '+credit+link+terms+'</li>')
     (out/'credits.html').write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Credits images RetroVault</title><h1>Credits des images</h1><p>Photos redimensionnees et converties. Les licences libres de chaque image, y compris partage a l identique, restent applicables aux images modifiees.</p><ul>'+''.join(rows)+'</ul></html>',encoding='utf-8')
