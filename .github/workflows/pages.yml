@@ -2,6 +2,9 @@ name: Publier RetroVault
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/workflows/**'
+      - 'README.md'
   workflow_dispatch:
     inputs:
       steamgriddb:
@@ -19,11 +22,82 @@ on:
 permissions:
   contents: read
   pages: read
+  actions: read
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      interface_only: ${{ steps.mode.outputs.interface_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Identifier les modifications de l'interface
+        id: mode
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          mode=false
+          if [ "$EVENT" = push ] && [ "$MESSAGE" != 'RetroVault lancer recherche longue des jaquettes' ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            if [ "$(git diff --name-only "$BEFORE" HEAD)" = index.html ]; then mode=true; fi
+          fi
+          echo "interface_only=$mode" >> "$GITHUB_OUTPUT"
+  interface:
+    needs: plan
+    if: ${{ needs.plan.outputs.interface_only == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Trouver la derniere publication reussie
+        id: previous
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?status=success&branch=main&per_page=20" --jq '.workflow_runs | map(select(.id != ($ENV.GITHUB_RUN_ID | tonumber))) | first | .id // empty')
+          test -n "$run"
+          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[] | select(.expired == false and (.name == "retrovault-site-snapshot" or .name == "github-pages"))] | sort_by(if .name == "retrovault-site-snapshot" then 0 else 1 end) | first | .name // empty')
+          if [ -z "$name" ]; then echo "::error::Archive de la derniere publication indisponible. Aucune reconstruction automatique."; exit 1; fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.previous.outputs.run }}
+          name: ${{ steps.previous.outputs.name }}
+          path: previous-site
+      - name: Remplacer uniquement index.html
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tar -xf previous-site/artifact.tar -C dist
+          test -s dist/data/report.json
+          test -s dist/data/index.json
+          cp index.html dist/index.html
+      - name: Sauvegarder la publication pour les prochaines mises a jour
+        run: |
+          mkdir -p snapshot
+          tar -cf snapshot/artifact.tar -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrovault-site-snapshot
+          path: snapshot/artifact.tar
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
   build:
+    needs: plan
+    if: ${{ needs.plan.outputs.interface_only != 'true' }}
     uses: ./.github/workflows/build-catalog.yml
     with:
       stage: first
@@ -66,8 +140,8 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    needs: [build, scan2, scan3, publish]
-    if: ${{ always() && !cancelled() && needs.build.result == 'success' && (needs.publish.result == 'success' || (!((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault lancer recherche longue des jaquettes')) && needs.publish.result == 'skipped')) }}
+    needs: [interface, build, scan2, scan3, publish]
+    if: ${{ always() && !cancelled() && (needs.interface.result == 'success' || (needs.build.result == 'success' && (needs.publish.result == 'success' || (!((github.event_name == 'workflow_dispatch' && inputs.steamgriddb_long) || (github.event_name == 'push' && github.event.head_commit.message == 'RetroVault lancer recherche longue des jaquettes')) && needs.publish.result == 'skipped')))) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

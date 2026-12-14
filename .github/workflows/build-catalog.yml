@@ -133,6 +133,44 @@ jobs:
           RV_CHECK_IGDB_ID: ${{ secrets.IGDB_CLIENT_ID }}
           RV_CHECK_IGDB_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
           RV_CHECK_STEAMGRIDDB: ${{ secrets.STEAMGRIDDB_API_KEY }}
+      - name: Bloquer les pertes de couverture avant publication
+        if: ${{ inputs.publish }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request
+          baseline = {
+              'platforms': 130,
+              'editions': 330334,
+              'hardware_with_photo': 417,
+              'game_editions_with_image_reference': 206902,
+              'game_title_groups_with_image_reference': 146422,
+          }
+          url = 'https://polamuss.github.io/retrovault/data/report.json'
+          with urllib.request.urlopen(url, timeout=60) as response:
+              previous = json.load(response)
+          candidate = json.loads(pathlib.Path('dist/data/report.json').read_text(encoding='utf-8'))
+          failures = []
+          for key, floor in baseline.items():
+              minimum = max(floor, int(previous[key]))
+              actual = int(candidate[key])
+              print(f'{key}: {actual} (minimum {minimum})')
+              if actual < minimum:
+                  failures.append(f'{key}: {actual} < {minimum}')
+          if failures:
+              raise SystemExit('Publication refusee, couverture en baisse: ' + ', '.join(failures))
+          PY
+      - name: Archiver la version integrale
+        if: ${{ inputs.publish }}
+        run: |
+          mkdir -p snapshot
+          tar -cf snapshot/artifact.tar -C dist .
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.publish }}
+        with:
+          name: retrovault-site-snapshot
+          path: snapshot/artifact.tar
+          retention-days: 90
+          if-no-files-found: error
       - uses: actions/upload-pages-artifact@v3
         if: ${{ inputs.publish }}
         with:
