@@ -62,7 +62,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?status=success&branch=main&per_page=20" --jq '.workflow_runs | map(select(.id != ($ENV.GITHUB_RUN_ID | tonumber))) | first | .id // empty')
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?status=success&branch=main&per_page=20" --jq '.workflow_runs | first | .id // empty')
           test -n "$run"
           name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '[.artifacts[] | select(.expired == false and (.name == "retrovault-site-snapshot" or .name == "github-pages"))] | sort_by(if .name == "retrovault-site-snapshot" then 0 else 1 end) | first | .name // empty')
           if [ -z "$name" ]; then echo "::error::Archive de la derniere publication indisponible. Aucune reconstruction automatique."; exit 1; fi
