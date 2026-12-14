@@ -1198,4 +1198,4 @@ toPhoto=async function(f){if(f.size>20*1024*1024||!['image/jpeg','image/png','im
 rotatedPhoto=async function(photo,degrees){let im=new Image();im.src=photo;await im.decode();let c=document.createElement('canvas');c.width=im.height;c.height=im.width;let ctx=c.getContext('2d');ctx.translate(c.width/2,c.height/2);ctx.rotate(degrees*Math.PI/180);ctx.drawImage(im,-im.width/2,-im.height/2);let out=c.toDataURL('image/png');if(out.length>28000000)throw Error('Image tournée trop volumineuse');return out}
 
 if(typeof document!=='undefined')artStart();
-rvPagesIndex().then(init).then(refreshPlatforms);</script></body></html>
+rvPagesIndex().then(init).then(refreshPlatforms);</script><!-- Interface-only publication: preserve catalog data. --></body></html>
